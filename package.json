@@ -17,7 +17,7 @@
   "dependencies": {
     "flag-icons": "^7.5.0",
     "framer-motion": "^12.42.2",
-    "i18next": "^26.4.3",
+    "i18next": "^27.2.10",
     "lucide-react": "^1.83.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
