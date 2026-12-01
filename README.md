@@ -2,9 +2,23 @@
 
 [![CI](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/ci.yml/badge.svg)](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/deploy.yml/badge.svg)](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/Gurmeta/Kotenovci-final)](https://github.com/Gurmeta/Kotenovci-final/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**Live site: <https://gurmeta.github.io/Kotenovci-final/>**
+**[Open the live site](https://gurmeta.github.io/Kotenovci-final/)** ·
+[Features](#features) ·
+[Getting started](#getting-started) ·
+[Repository structure](#repository-structure) ·
+[Delivery](#delivery) ·
+[Contributing](CONTRIBUTING.md)
+
+| Page | Live | Source |
+| --- | --- | --- |
+| Home | [open](https://gurmeta.github.io/Kotenovci-final/) | [Home.jsx](src/pages/Home.jsx) |
+| About the village | [open](https://gurmeta.github.io/Kotenovci-final/za-seloto) | [AboutVillage.jsx](src/pages/AboutVillage.jsx) |
+| Landmarks | [open](https://gurmeta.github.io/Kotenovci-final/zabelezhitelnosti) | [Attractions.jsx](src/pages/Attractions.jsx) |
+| Gallery | [open](https://gurmeta.github.io/Kotenovci-final/galeriya) | [Gallery.jsx](src/pages/Gallery.jsx) |
+| Contacts and map | [open](https://gurmeta.github.io/Kotenovci-final/kontakti) | [Contacts.jsx](src/pages/Contacts.jsx) |
 
 Hi! I'm Georgi Stefanov, and this is a website about **Kotenovtsi** (Котеновци),
 a small village in Berkovitsa municipality, Montana Province, Bulgaria. It sits
@@ -78,37 +92,85 @@ Open the address Vite prints (usually <http://localhost:5173>).
 | `npm run test` | Run the test suite once |
 | `npm run test:watch` | Run the test suite in watch mode |
 
-## Project structure
+## Repository structure
 
-```text
-.
-├── .github/
-│   ├── workflows/
-│   │   ├── ci.yml              # lint + test + build on pull requests and branches
-│   │   └── deploy.yml          # build + publish to GitHub Pages on push to main
-│   └── dependabot.yml          # weekly dependency updates
-├── public/
-│   ├── map/                    # standalone Leaflet map page (index.html, data.json)
-│   ├── video/                  # background video and poster images
-│   ├── 404.html                # SPA deep-link redirect for GitHub Pages
-│   ├── robots.txt
-│   └── sitemap.xml
-└── src/
-    ├── components/             # Navbar, Footer, LanguageSwitcher, Reveal,
-    │                           # ScrollZoomVideo, BackgroundVideo, InteractiveMap,
-    │                           # ErrorBoundary
-    ├── hooks/                  # useVillageInfo, useSmartHeader
-    ├── pages/                  # Home, AboutVillage, Attractions, Gallery, Contacts
-    ├── data/
-    │   ├── village.js          # coordinates and facts, in one place
-    │   └── gallery.js          # gallery images and categories
-    └── i18n/
-        ├── index.js            # i18next setup, exports LANGUAGES / setLanguage
-        ├── languages.js        # language list with lazy-loaded flag SVGs
-        ├── config.js           # storage key and default language
-        ├── getInitialLanguage.js   # detection from storage / browser
-        └── locales/            # bg.json, en.json, he.json, it.json
+How the parts fit together:
+
+```mermaid
+flowchart LR
+  html[index.html] --> main[src/main.jsx] --> app[App.jsx<br/>routes]
+  app --> pages[pages/]
+  pages --> components[components/]
+  pages --> data[data/<br/>facts and gallery]
+  pages --> i18n[i18n/<br/>four languages]
+  components -- iframe --> map[public/map/<br/>Leaflet map]
 ```
+
+Open a folder to see what is inside. Every name is a link.
+
+<details>
+<summary><b>src/</b> - the React application</summary>
+
+| Path | Responsibility |
+| --- | --- |
+| [main.jsx](src/main.jsx) | Entry point: router and translations |
+| [App.jsx](src/App.jsx) | Routes, page titles, layout |
+| [utils.js](src/utils.js) | Clipboard helper |
+| [index.css](src/index.css) | All styles, including right-to-left and phone layouts |
+| [pages/](src/pages/) | One component per page |
+| [components/](src/components/) | Header, footer, language switcher, zoom intro, background video, map frame, error boundary |
+| [hooks/](src/hooks/) | Village facts and the auto-hiding header |
+| [data/](src/data/) | Coordinates, distances, contact address, gallery list |
+| [i18n/](src/i18n/) | i18next setup, language detection, [locale files](src/i18n/locales/) |
+| [assets/](src/assets/) | Crest and gallery pictures |
+
+Tests sit next to the code they cover (`*.test.js`, `*.test.jsx`).
+
+</details>
+
+<details>
+<summary><b>public/</b> - files served as they are</summary>
+
+| Path | Responsibility |
+| --- | --- |
+| [map/](public/map/) | Standalone Leaflet page, its [data](public/map/data.json) and the [poster](public/map/poster.svg) |
+| [video/](public/video/) | Background video and poster images |
+| [404.html](public/404.html) | Sends deep links back to the application |
+| [robots.txt](public/robots.txt), [sitemap.xml](public/sitemap.xml) | Search engine hints |
+
+</details>
+
+<details>
+<summary><b>.github/</b> - automation and project rules</summary>
+
+| Path | Responsibility |
+| --- | --- |
+| [workflows/ci.yml](.github/workflows/ci.yml) | Lint, test and build |
+| [workflows/deploy.yml](.github/workflows/deploy.yml) | Publish `main` to GitHub Pages |
+| [workflows/release.yml](.github/workflows/release.yml) | Create a release from a version tag |
+| [dependabot.yml](.github/dependabot.yml) | Weekly minor and patch updates |
+| [CODEOWNERS](.github/CODEOWNERS) | Review ownership |
+| [ISSUE_TEMPLATE/](.github/ISSUE_TEMPLATE/) | Forms for corrections and bugs |
+| [pull_request_template.md](.github/pull_request_template.md) | Review checklist |
+
+</details>
+
+<details>
+<summary><b>Root files</b> - configuration and documentation</summary>
+
+| Path | Responsibility |
+| --- | --- |
+| [index.html](index.html) | Page shell, metadata, early language setup |
+| [package.json](package.json) | Scripts, dependencies, version |
+| [vite.config.js](vite.config.js), [vitest.config.js](vitest.config.js) | Build and test configuration |
+| [.oxlintrc.json](.oxlintrc.json) | Lint rules |
+| [.nvmrc](.nvmrc), [.editorconfig](.editorconfig), [.gitattributes](.gitattributes) | Shared tool settings |
+| [.env.example](.env.example) | Optional environment variables |
+| [CHANGELOG.md](CHANGELOG.md) | What changed in each version |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Workflow and release steps |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability |
+
+</details>
 
 ## Content and translations
 
@@ -128,28 +190,34 @@ in `index.html`. A test fails if that script and `languages.js` differ.
 3. Once every picture is a real photo, remove the "illustration" labels
    (`gallery.illustration*` keys) from the pages and locale files.
 
-## Deployment
+## Delivery
 
-The site is published to **GitHub Pages** by GitHub Actions
-(`.github/workflows/deploy.yml`) on every push to `main`.
+```mermaid
+flowchart LR
+  branch[Branch] --> pr[Pull request] --> check{check}
+  check -- passes --> main[main] --> deploy[Deploy to<br/>GitHub Pages]
+  main -- tag vX.Y.Z --> release[GitHub release]
+```
 
-One-time setup after the first push:
+| Workflow | Runs on | Does |
+| --- | --- | --- |
+| [CI](.github/workflows/ci.yml) | pull requests | `npm ci`, lint, test, build |
+| [Deploy](.github/workflows/deploy.yml) | push to `main` | CI, then publishes to GitHub Pages |
+| [Release](.github/workflows/release.yml) | tag `v*.*.*` | CI, then a release with notes and the built site |
 
-1. In the repository go to **Settings → Pages → Source** and choose
-   **GitHub Actions**.
-2. Wait for the workflow in the **Actions** tab to finish. The site URL is
-   shown in the `deploy` step and in Settings → Pages.
+`main` and version tags are protected: changes arrive through pull requests,
+and published tags are not moved or deleted. Release steps are described in
+[CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
-Vite's `base` path (`/<repository-name>/`) is injected by the workflow from the
-repository name through the `BASE_PATH` environment variable, so renaming the
-repository does not break the site. Locally it defaults to `/`.
+Dependabot proposes minor and patch updates only. Major versions are upgraded
+by hand.
 
-Because GitHub Pages has no server-side routing, `public/404.html` redirects
-deep links (for example `/kontakti`) to `index.html`, where the router takes
-over.
-
-Pull requests and non-`main` branches run `.github/workflows/ci.yml`, which
-executes `npm ci`, `npm run lint`, `npm run test` and `npm run build`.
+Vite's `base` path (`/<repository-name>/`) is injected by the workflows from
+the repository name through the `BASE_PATH` environment variable. Locally it
+defaults to `/`. Because GitHub Pages has no server-side routing,
+`public/404.html` redirects deep links (for example `/kontakti`) to
+`index.html`, where the router takes over. For a fork, set **Settings → Pages →
+Source** to **GitHub Actions**.
 
 ### Hosting somewhere else
 

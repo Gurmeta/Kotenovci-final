@@ -1,0 +1,15 @@
+name: Bug
+description: Something on the site does not work
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Device and browser
+    validations:
+      required: true

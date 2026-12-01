@@ -1,0 +1,16 @@
+name: Correction
+description: Report a wrong fact, name, height or place on the site
+labels: [documentation]
+body:
+  - type: textarea
+    attributes:
+      label: What is wrong?
+      description: Say which page it is on.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What is correct, and how do you know?
+      description: A source, a photo or local knowledge.
+    validations:
+      required: true
