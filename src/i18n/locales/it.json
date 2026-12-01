@@ -1,0 +1,408 @@
+{
+  "common": {
+    "villageName": "Kotenovtsi",
+    "municipality": "Berkovitsa",
+    "province": "Montana",
+    "sanctuaryName": "Santuario e fortezza tracia"
+  },
+  "meta": {
+    "description": "Sito web del villaggio di Kotenovtsi, comune di Berkovitsa, provincia di Montana, Bulgaria — storia, mappa interattiva, galleria e sentieri sui Balcani."
+  },
+  "navbar": {
+    "menuLabel": "Menu",
+    "brandAlt": "Stemma di {{village}}"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "Il paese",
+    "attractions": "Attrazioni",
+    "gallery": "Galleria",
+    "contacts": "Contatti"
+  },
+  "footer": {
+    "copyright": "© {{year}} villaggio di {{village}}, comune di {{municipality}}, provincia di {{province}}",
+    "meta": "Altitudine {{elevation}} m · CAP {{postalCode}}",
+    "acknowledgment": "Si ringraziano il Municipio del villaggio e il Comune di Berkovitsa per la collaborazione"
+  },
+  "home": {
+    "titleSuffix": "un villaggio ai piedi dei Balcani",
+    "hero": {
+      "welcome": "Benvenuti a {{village}}",
+      "subtitle": "Un rifugio tranquillo ai piedi della Stara Planina occidentale, comune di {{municipality}}, provincia di {{province}}",
+      "hint": "Scorri verso il basso",
+      "exploreCta": "Scopri il villaggio"
+    },
+    "whyVisit": {
+      "title": "Perché visitare {{village}}",
+      "lead": "Un piccolo villaggio balcanico dalla storia profonda e dalla natura intatta — a {{distanceBerkovitsa}} km da Berkovitsa e a {{distanceSofia}} km da Sofia."
+    },
+    "highlights": [
+      {
+        "title": "Fortezza e santuario",
+        "text": "Resti di un antico complesso cultuale e fortezza sulla collina sopra il villaggio, dove furono rinvenuti un rilievo del Cavaliere Trace e monete romane."
+      },
+      {
+        "title": "Ai piedi della Stara Planina",
+        "text": "Ombrose foreste di faggio e quercia, sentieri verso Tserovski Vrah (425 m) e aria pura nell'area protetta dei Balcani occidentali."
+      },
+      {
+        "title": "Tradizioni vive lungo lo Zlatitsa",
+        "text": "Celebre banda musicale locale, chiesa ottocentesca dell'Ascensione di Cristo (1863) e quiete a {{elevation}} m sul livello del mare."
+      }
+    ],
+    "explorer": {
+      "title": "Scopri {{village}} per tema",
+      "lead": "Scegli un tema per esplorare il meglio del villaggio e delle cime circostanti.",
+      "tabs": [
+        {
+          "id": "heritage",
+          "label": "Storia e santuario",
+          "title": "Dai santuari traci alla chiesa della Rinascita del 1863",
+          "text": "Nascosto nella valle lungo il fiume Zlatitsa (dall'antico verbo bulgaro 'kutam' — custodire, celare), il paese conserva vestigia romane e una chiesa in pietra di oltre 160 anni.",
+          "statLabel": "Anno della chiesa",
+          "statValue": "1863",
+          "ctaLabel": "Leggi la storia",
+          "ctaTo": "/za-seloto"
+        },
+        {
+          "id": "nature",
+          "label": "Natura e sentieri",
+          "title": "Itinerari verso Tserovski Vrah e i crinali balcanici",
+          "text": "Sentieri forestali attraversano Zdravitsa, Zdravchenitsa e Tserovski Dol sotto secolari faggeti e querceti.",
+          "statLabel": "Tserovski Vrah",
+          "statValue": "425 m",
+          "ctaLabel": "Vedi i sentieri",
+          "ctaTo": "/zabelezhitelnosti"
+        },
+        {
+          "id": "culture",
+          "label": "Tradizioni e musica",
+          "title": "La celebre banda musicale di Kotenovtsi",
+          "text": "Nella Bulgaria nordoccidentale il villaggio è ricordato per i suoi suonatori di ottoni, i canti popolari, le leggende haiduk e l'ospitalità di montagna.",
+          "statLabel": "Popolazione",
+          "statValue": "98 abitanti",
+          "ctaLabel": "Percorso e mappa",
+          "ctaTo": "/kontakti"
+        }
+      ]
+    },
+    "seasons": {
+      "title": "Guida alle stagioni",
+      "lead": "Pianifica la tua visita seguendo il ritmo naturale dei Balcani occidentali.",
+      "items": [
+        {
+          "id": "spring",
+          "label": "Primavera",
+          "headline": "Acque vive dello Zlatitsa e gerani selvatici",
+          "summary": "Chiome verdi brillanti, torrenti vivaci e clima mite per camminare verso il santuario e Zdravchenitsa.",
+          "tip": "Si consigliano scarpe impermeabili per l'umidità primaverile lungo i sentieri."
+        },
+        {
+          "id": "summer",
+          "label": "Estate",
+          "headline": "Freschezza sotto le volte di faggio",
+          "summary": "Mattine e sere lungo il fiume restano fresche anche in piena estate — ideale per escursioni verso Tserovski Vrah.",
+          "tip": "Parti presto sui crinali aperti e porta una buona scorta d'acqua."
+        },
+        {
+          "id": "autumn",
+          "label": "Autunno",
+          "headline": "Toni d'oro e rame nella valle",
+          "summary": "Ottobre tinge i pendii di faggio e quercia con riflessi ambrati e una visibilità limpida sulla cresta balcanica.",
+          "tip": "La stagione ideale per fotografare il tramonto sulla valle dello Zlatitsa."
+        },
+        {
+          "id": "winter",
+          "label": "Inverno",
+          "headline": "Silenzio alpino e vette innevate",
+          "summary": "Il villaggio si immerge nella quiete mentre le cime della Stara Planina offrono panorami tersi agli escursionisti esperti.",
+          "tip": "Verifica le condizioni stradali tramite il Comune di Berkovitsa prima di partire."
+        }
+      ]
+    },
+    "galleryPreview": {
+      "title": "Immagini dal paese e dai monti",
+      "lead": "Uno sguardo ai paesaggi, alle pietre storiche e ai vicoli silenziosi di {{village}}.",
+      "ctaLabel": "Apri tutta la galleria"
+    },
+    "more": {
+      "title": "Pianifica la visita",
+      "lead": "Esplora la mappa dettagliata dei sentieri, le attrazioni e le indicazioni per raggiungere {{village}}."
+    },
+    "facts": {
+      "population": "Abitanti",
+      "elevation": "Sul livello del mare",
+      "toBerkovitsa": "Da Berkovitsa",
+      "toSofia": "Da Sofia",
+      "metersValue": "{{value}} m",
+      "kmValue": "{{value}} km"
+    }
+  },
+  "about": {
+    "title": "Il paese",
+    "lead": "{{village}} è un piccolo villaggio di montagna nella Bulgaria nordoccidentale, adagiato nelle valli lungo il fiume Zlatitsa.",
+    "tocLabel": "In questa pagina",
+    "sections": [
+      {
+        "heading": "Posizione geografica",
+        "body": "Il villaggio di {{village}} si trova nel comune di {{municipality}}, provincia di {{province}}, a circa {{distanceBerkovitsa}} km a nordovest della città di Berkovitsa, a {{distanceMontana}} km a sudovest della città di Montana e a circa {{distanceSofia}} km a nordovest di Sofia. Il terreno è collinare, di tipo submontano, coperto da foreste di faggio e quercia, e l'altitudine media raggiunge i {{elevation}} metri."
+      },
+      {
+        "heading": "Origine del nome",
+        "body": "Il nome «{{village}}» deriva dal verbo antico-bulgaro «kutam» — nascondere, celare. Il villaggio è infatti nascosto lungo il fiume Zlatitsa, tra diverse vallate, il che per lungo tempo lo ha tenuto lontano dall'attenzione di cronisti e scrittori — nascosto, ma resiliente."
+      },
+      {
+        "heading": "Storia",
+        "body": "La zona intorno al villaggio conserva tracce di un antico insediamento — non lontano si trovano i resti della fortezza di Kotenovtsi e un santuario tracio, testimonianza della storia secolare di questa terra ai piedi della Stara Planina (la catena dei Balcani). Secondo Wikipedia, durante la seconda guerra balcanica {{village}} contava 2940 abitanti. Il villaggio ha subito devastazioni causate da epidemie e invasioni almeno tre volte nel corso della sua storia — risorgendo ogni volta, come l'araba fenice."
+      },
+      {
+        "heading": "Luoghi e natura",
+        "body": "Il fiume Zlatitsa scorre accanto al villaggio — descritto dagli abitanti del luogo come «tanto dorato quanto insanguinato» per le vicissitudini della storia. I dintorni sono costellati di località dai nomi evocativi: Zdravitsa, Zdravchenitsa, Tserovski Vrah e Tserovski Dol, oltre a Martvini — luoghi ombrosi dove il sole fatica ad arrivare. Foreste di faggio e quercia circondano il villaggio, e la vicinanza alla Stara Planina lo rende un punto di riferimento per i turisti in cerca di aria pura, sentieri di montagna e tranquillità lontano dal rumore della città."
+      },
+      {
+        "heading": "Tradizioni e cultura",
+        "body": "{{village}} è noto per la celebre banda musicale di Kotenovtsi, per la ricchezza dei canti popolari e per le tradizioni legate agli haiduk, i ribelli delle montagne balcaniche. Laboriosità e pazienza sono considerate caratteristiche tipiche della gente del luogo — qualità forgiate dalla vita non facile in questa terra di montagna."
+      }
+    ],
+    "timelineTitle": "Cronologia storica",
+    "timeline": [
+      {
+        "id": "thracian",
+        "period": "Antichità",
+        "title": "Santuario tracio e fortezza collinare",
+        "detail": "Sulla collina sopra il villaggio sorge un sito fortificato di culto datato probabilmente all'epoca romana. Gli scavi del primo Novecento portarono alla luce una lastra del Cavaliere Trace e monete romane."
+      },
+      {
+        "id": "legends",
+        "period": "Memoria orale",
+        "title": "Le tre rinascite del villaggio",
+        "detail": "La tradizione locale racconta che il paese fu devastato almeno tre volte da epidemie e invasioni, risorgendo sempre al riparo delle valli dello Zlatitsa."
+      },
+      {
+        "id": "church",
+        "period": "1863",
+        "title": "Costruzione della chiesa dell'Ascensione di Cristo",
+        "detail": "Durante la Rinascita nazionale bulgara gli abitanti edificarono la chiesa in pietra nel cuore del paese, cuore spirituale da oltre 160 anni."
+      },
+      {
+        "id": "brass",
+        "period": "XX secolo",
+        "title": "La tradizione della banda musicale",
+        "detail": "I musicisti del villaggio resero celebre Kotenovtsi in tutta la Bulgaria nordoccidentale animando feste e sagre della regione di Berkovitsa."
+      },
+      {
+        "id": "today",
+        "period": "Oggi",
+        "title": "Rifugio quieto nella natura protetta",
+        "detail": "Con meno di 100 residenti, Kotenovtsi custodisce un ritmo autentico e accoglie escursionisti e viaggiatori in cerca di pace."
+      }
+    ],
+    "toponymsTitle": "Dizionario dei toponimi locali",
+    "toponymsLead": "Seleziona una località per scoprire l'origine linguistica e la storia del nome.",
+    "toponyms": [
+      {
+        "name": "Kotenovtsi («kutam»)",
+        "meaning": "Villaggio nascosto e protetto",
+        "note": "Deriva dall'antico verbo bulgaro «kutam» (celare, custodire) — un ritratto fedele della valle raccolta che ripara il paese."
+      },
+      {
+        "name": "Fiume Zlatitsa",
+        "meaning": "Fiume dell'oro",
+        "note": "Un tempo dal suo letto si setacciava sabbia aurifera. I detti popolari lo descrivono come «tanto dorato quanto insanguinato»."
+      },
+      {
+        "name": "Zdravitsa e Zdravchenitsa",
+        "meaning": "Luoghi dello zdravets",
+        "note": "Radure ombrose ricche di geranio odoroso selvatico — simbolo di salute e benedizione nella tradizione bulgara."
+      },
+      {
+        "name": "Tserovski Vrah",
+        "meaning": "Cima dei cerri",
+        "note": "Raggiunge i 425 m di altitudine e prende il nome dal «tser», la quercia montana tipica di questi pendii."
+      },
+      {
+        "name": "Martvini",
+        "meaning": "Conche profonde e ombrose",
+        "note": "Valloni boscati esposti a nord dove il sole giunge solo per breve tempo, conservando frescura e flora rigogliosa."
+      }
+    ]
+  },
+  "attractions": {
+    "title": "Attrazioni",
+    "lead": "Scopri i tesori storici e naturali di {{village}} e dei suoi dintorni.",
+    "sourceLabel": "Fonte",
+    "filters": {
+      "all": "Tutte",
+      "heritage": "Storia e santuari",
+      "nature": "Natura e vette",
+      "culture": "Architettura e cultura"
+    },
+    "countLabel": "Visualizzati {{shown}} su {{total}}",
+    "detailsShow": "Dettagli visita",
+    "detailsHide": "Nascondi dettagli",
+    "copyCoords": "Copia GPS",
+    "copied": "Copiato",
+    "viewOnMap": "Vedi sulla mappa",
+    "items": [
+      {
+        "title": "Santuario e fortezza tracia",
+        "text": "Su una collina sopra il villaggio si trova un complesso che i ricercatori definiscono «oggetto di culto, santuario, fortezza, insediamento» — con una superficie di circa 1.000 metri quadrati. Durante gli scavi dell'inizio del secolo scorso vi furono rinvenuti una lastra di marmo raffigurante il Cavaliere Trace, un rilievo di una ninfa dei boschi e monete romane. Il sito è databile, presumibilmente, all'epoca romana.",
+        "citation": "V. Dobruski, «I cavalieri traci e altre divinità cavalcanti» (1907)",
+        "citationUrl": "https://bulgariansanctuaries.com/2019/05/14/%d1%81%d0%b2%d0%b5%d1%82%d0%b8%d0%bb%d0%b8%d1%89%d0%b5-%d0%ba%d0%be%d1%82%d0%b5%d0%bd%d0%be%d0%b2%d1%86%d0%b8/",
+        "duration": "45–60 min a piedi",
+        "season": "Primavera – autunno",
+        "tip": "La collina a nord del villaggio offre ampie vedute sulla valle dello Zlatitsa."
+      },
+      {
+        "title": "Chiesa dell'Ascensione di Cristo",
+        "text": "La chiesa del villaggio, costruita nel 1863 — il cuore spirituale di Kotenovtsi da oltre un secolo e mezzo, testimone dell'epoca della Rinascita nazionale bulgara in questa regione montana.",
+        "duration": "15–20 min in paese",
+        "season": "Tutto l'anno",
+        "tip": "Osserva la muratura in pietra, il piccolo campanile e il sagrato alberato."
+      },
+      {
+        "title": "Il fiume Zlatitsa",
+        "text": "Il fiume lungo il quale è adagiato il villaggio — gli abitanti del luogo lo descrivono come «tanto dorato quanto insanguinato». Il suo nome non è casuale: un tempo dal suo letto si estraeva l'oro con la tecnica della setacciatura.",
+        "duration": "30 min di passeggiata",
+        "season": "Tutto l'anno",
+        "tip": "Particolarmente suggestivo al tramonto e durante il disgelo primaverile."
+      },
+      {
+        "title": "Tserovski Vrah e Tserovski Dol",
+        "text": "Pittoreschi luoghi nei dintorni, parte della rete di sentieri tra le foreste di faggio e quercia della Stara Planina.",
+        "duration": "1,5–2 ore di trekking",
+        "season": "Maggio – ottobre",
+        "tip": "La vetta tocca i 425 m; porta scarponi da montagna e una mappa offline."
+      },
+      {
+        "title": "Zdravitsa e Zdravchenitsa",
+        "text": "Località il cui nome è legato allo zdravets (il geranio odoroso) — simbolo di salute e benedizione nella tradizione bulgara.",
+        "duration": "1.5–2 ore a piedi",
+        "season": "Primavera ed estate",
+        "tip": "Radure ombreggiate ideali per passeggiate botaniche nelle giornate calde."
+      },
+      {
+        "title": "Sentieri sulla Stara Planina",
+        "text": "Percorsi tra foreste di faggio e quercia, adatti al trekking e all'osservazione della natura.",
+        "duration": "2–5 ore",
+        "season": "Primavera – autunno",
+        "tip": "Esplora tutti i sentieri tracciati direttamente nella nostra mappa interattiva."
+      },
+      {
+        "title": "Architettura tradizionale del villaggio",
+        "text": "Autentiche case in pietra e legno, caratteristiche dei villaggi della Bulgaria nordoccidentale.",
+        "duration": "30–40 min di passeggiata",
+        "season": "Tutto l'anno",
+        "tip": "Muretti a secco e tetti in tegole disegnano le stradine tranquille del borgo."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Galleria",
+    "lead": "Un ritratto visivo della natura, della storia e della quiete di {{village}}.",
+    "illustrativeNotice": "Le immagini presenti sul sito sono illustrazioni artistiche a scopo orientativo e verranno presto sostituite con fotografie reali del villaggio.",
+    "illustrationLabel": "Illustrazione",
+    "illustrationDetail": "Illustrazione artistica — sarà sostituita da una fotografia reale",
+    "filters": {
+      "all": "Tutte",
+      "nature": "Natura e montagne",
+      "heritage": "Patrimonio e paese"
+    },
+    "openPhoto": "Apri illustrazione: {{title}}",
+    "lightboxClose": "Chiudi anteprima",
+    "lightboxPrev": "Immagine precedente",
+    "lightboxNext": "Immagine successiva",
+    "photos": [
+      "Vista sulla Stara Planina",
+      "Fortezza e santuario di Kotenovtsi",
+      "Foresta di faggi",
+      "Strada del villaggio",
+      "La chiesa del villaggio",
+      "Tramonto sulla valle dello Zlatitsa"
+    ],
+    "descriptions": [
+      "I crinali verdi della Stara Planina occidentale si stagliano subito sopra la valle del villaggio.",
+      "Le rovine in pietra sulla collina sopra Kotenovtsi custodiscono il sito del santuario tracio.",
+      "Sentieri luminosi che serpeggiano tra alti faggi e querce nell'area naturale protetta.",
+      "Case tradizionali in pietra e legno adornate da gerani lungo una strada silenziosa.",
+      "La storica chiesa in pietra del 1863, cuore spirituale del villaggio.",
+      "Luce dorata del tramonto riflessa sui sassi del fiume Zlatitsa tra i pendii boscosi."
+    ]
+  },
+  "contacts": {
+    "title": "Contatti e mappa",
+    "lead": "Trova {{village}} sulla mappa topografica interattiva e pianifica il tuo viaggio.",
+    "infoTitle": "Indirizzo e coordinate",
+    "addressVillage": "Villaggio di {{village}}",
+    "addressMunicipality": "Comune di {{municipality}}",
+    "addressProvince": "Provincia di {{province}}",
+    "addressPostal": "CAP: {{postalCode}}",
+    "coordsLabel": "Coordinate GPS",
+    "copyCoords": "Copia coordinate",
+    "copied": "Copiato",
+    "note": "Per domande amministrative relative al villaggio, potete rivolgervi all'Amministrazione comunale di {{municipality}}.",
+    "directions": {
+      "title": "Come arrivare",
+      "lead": "Seleziona una città di partenza per vedere distanza, tempo stimato e itinerario.",
+      "durationValue": "circa {{minutes}} min",
+      "kmValue": "{{km}} km",
+      "openGoogleMaps": "Apri su Google Maps",
+      "openOsm": "Vedi su OpenStreetMap",
+      "origins": [
+        {
+          "id": "sofia",
+          "city": "Da Sofia",
+          "route": "Sofia → Passo Petrohan (strada II-81) → Berkovitsa → Borovtsi → Kotenovtsi",
+          "note": "Un percorso montano panoramico attraverso il Passo Petrohan. Nei mesi invernali verificare la viabilità."
+        },
+        {
+          "id": "montana",
+          "city": "Da Montana",
+          "route": "Montana → strada 81 verso Berkovitsa → deviazione sulla strada 817 per Kotenovtsi",
+          "note": "Tragitto scorrevole su strade regionali ben tenute."
+        },
+        {
+          "id": "berkovitsa",
+          "city": "Da Berkovitsa",
+          "route": "Berkovitsa → Borovtsi → Kotenovtsi",
+          "note": "Breve percorso tra le valli ai piedi della Stara Planina occidentale."
+        }
+      ]
+    },
+    "mapTitle": "Mappa interattiva dei dintorni",
+    "mapDesc": "Esplora una mappa dettagliata con livelli Satellite, Mappa, Topo e Chiaro, i confini dell'area protetta, i sentieri verso le vette, il fiume Zlatitsa e il santuario tracio.",
+    "mapActivate": "Clicca per attivare la mappa",
+    "mapOpen": "Apri a schermo intero",
+    "linksTitle": "Link utili",
+    "linkMunicipality": "Comune di Berkovitsa — sito ufficiale",
+    "linkWikipedia": "Kotenovtsi su Wikipedia",
+    "linkWikipediaUrl": "https://en.wikipedia.org/wiki/Kotenovtsi",
+    "inquiry": {
+      "title": "Prepara una richiesta",
+      "lead": "Hai domande sui sentieri, sulla storia o sugli archivi del paese? Prepara il messaggio qui sotto e copialo pronto per l'invio.",
+      "nameLabel": "Il tuo nome",
+      "namePlaceholder": "Georgi Stefanov-Shumkin",
+      "topicLabel": "Argomento",
+      "topics": [
+        "Escursioni e stato dei sentieri",
+        "Storia, genealogia e archivi",
+        "Amministrazione comunale e visita"
+      ],
+      "messageLabel": "Messaggio",
+      "messagePlaceholder": "Scrivi la tua domanda o nota...",
+      "submitLabel": "Prepara e copia messaggio",
+      "copied": "Messaggio copiato negli appunti",
+      "successText": "Pronto! Incolla il messaggio copiato nella tua e-mail indirizzata al Comune di Berkovitsa.",
+      "failedText": "Copia non riuscita. Selezionate il testo del messaggio e copiatelo manualmente.",
+      "emailLabel": "Invia un’email al comune"
+    }
+  },
+  "languageSwitcher": {
+    "label": "Lingua"
+  },
+  "error": {
+    "title": "Qualcosa è andato storto",
+    "body": "La pagina non è stata caricata. Prova a ricaricarla.",
+    "reload": "Ricarica la pagina"
+  }
+}

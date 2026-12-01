@@ -1,0 +1,408 @@
+{
+  "common": {
+    "villageName": "Kotenovtsi",
+    "municipality": "Berkovitsa",
+    "province": "Montana",
+    "sanctuaryName": "Thracian Sanctuary and Fortress"
+  },
+  "meta": {
+    "description": "Website for the village of Kotenovtsi, Berkovitsa Municipality, Montana Province, Bulgaria — history, landmarks, interactive map, gallery and Balkan trails."
+  },
+  "navbar": {
+    "menuLabel": "Menu",
+    "brandAlt": "Coat of arms of {{village}}"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About the Village",
+    "attractions": "Attractions",
+    "gallery": "Gallery",
+    "contacts": "Contact"
+  },
+  "footer": {
+    "copyright": "© {{year}} village of {{village}}, {{municipality}} Municipality, {{province}} Province",
+    "meta": "Elevation {{elevation}} m · Postal code {{postalCode}}",
+    "acknowledgment": "With thanks to the Village Hall and Berkovitsa Municipality for their support"
+  },
+  "home": {
+    "titleSuffix": "a village at the foot of the Balkan Mountains",
+    "hero": {
+      "welcome": "Welcome to {{village}}",
+      "subtitle": "A quiet sanctuary at the foot of Western Stara Planina, {{municipality}} Municipality, {{province}} Province",
+      "hint": "Scroll down",
+      "exploreCta": "Explore the village"
+    },
+    "whyVisit": {
+      "title": "Why visit {{village}}",
+      "lead": "A small Balkan village with layered history and untouched nature — {{distanceBerkovitsa}} km from Berkovitsa and {{distanceSofia}} km from Sofia."
+    },
+    "highlights": [
+      {
+        "title": "Fortress and Sanctuary",
+        "text": "Remains of an ancient cult complex and fortress on the hill above the village, where a marble Thracian Horseman relief and Roman coins were unearthed."
+      },
+      {
+        "title": "Stara Planina Foothills",
+        "text": "Shaded beech and oak forests, mountain trails toward Tserovski Peak (425 m), and crisp air inside the Western Balkan protected area."
+      },
+      {
+        "title": "Living Traditions by the Zlatitsa",
+        "text": "Famed local brass band heritage, the 1863 Revival church of the Ascension of Christ, and peace at {{elevation}} m above sea level."
+      }
+    ],
+    "explorer": {
+      "title": "Explore {{village}} by interest",
+      "lead": "Choose a theme to discover the highlights of the village and its surrounding ridges.",
+      "tabs": [
+        {
+          "id": "heritage",
+          "label": "History & Sanctuary",
+          "title": "From Thracian shrines to the 1863 Revival church",
+          "text": "Tucked in the valley along the Zlatitsa River (from the Old Bulgarian verb 'kutam' — to shelter), the village preserves Roman-era ruins and a 19th-century stone church.",
+          "statLabel": "Church built",
+          "statValue": "1863",
+          "ctaLabel": "Read the story",
+          "ctaTo": "/za-seloto"
+        },
+        {
+          "id": "nature",
+          "label": "Nature & Trails",
+          "title": "Routes to Tserovski Peak and Balkan ridges",
+          "text": "Forest paths wind through Zdravitsa, Zdravchenitsa, and Tserovski Valley beneath old-growth beech and oak canopies.",
+          "statLabel": "Tserovski Peak",
+          "statValue": "425 m",
+          "ctaLabel": "Browse trails",
+          "ctaTo": "/zabelezhitelnosti"
+        },
+        {
+          "id": "culture",
+          "label": "Traditions & Music",
+          "title": "The celebrated Kotenovtsi brass band",
+          "text": "Across northwestern Bulgaria, the village is remembered for its brass musicians, folk songs, haiduk legends, and mountain hospitality.",
+          "statLabel": "Population",
+          "statValue": "98 residents",
+          "ctaLabel": "Route & map",
+          "ctaTo": "/kontakti"
+        }
+      ]
+    },
+    "seasons": {
+      "title": "Seasonal guide",
+      "lead": "Plan your visit around the rhythm of the Western Balkan Mountains.",
+      "items": [
+        {
+          "id": "spring",
+          "label": "Spring",
+          "headline": "Snowmelt on the Zlatitsa and wild geraniums",
+          "summary": "Fresh green canopies, lively mountain streams, and mild temperatures for walking to the sanctuary and Zdravchenitsa.",
+          "tip": "Waterproof hiking shoes are recommended on damp forest paths."
+        },
+        {
+          "id": "summer",
+          "label": "Summer",
+          "headline": "Cool shade beneath ancient beech trees",
+          "summary": "Mornings and evenings by the river stay refreshing even in July — ideal for longer hikes toward Tserovski Peak.",
+          "tip": "Start early on open ridges and carry sufficient drinking water."
+        },
+        {
+          "id": "autumn",
+          "label": "Autumn",
+          "headline": "Copper and gold across the valley",
+          "summary": "October transforms beech and oak slopes into warm amber hues with crystal-clear views of the Balkan crest.",
+          "tip": "The finest season for sunset photography over the Zlatitsa valley."
+        },
+        {
+          "id": "winter",
+          "label": "Winter",
+          "headline": "Quiet hearths and snow-dusted ridges",
+          "summary": "The village settles into deep stillness while the high Balkan slopes reward experienced winter hikers with crisp vistas.",
+          "tip": "Check mountain road conditions with Berkovitsa Municipality before setting out."
+        }
+      ]
+    },
+    "galleryPreview": {
+      "title": "Scenes from the village and mountains",
+      "lead": "A glimpse into the landscapes, stone heritage, and quiet lanes of {{village}}.",
+      "ctaLabel": "Open full gallery"
+    },
+    "more": {
+      "title": "Plan your visit",
+      "lead": "Explore the detailed trail map, landmarks, and driving directions to {{village}}."
+    },
+    "facts": {
+      "population": "Residents",
+      "elevation": "Above sea level",
+      "toBerkovitsa": "To Berkovitsa",
+      "toSofia": "To Sofia",
+      "metersValue": "{{value}} m",
+      "kmValue": "{{value}} km"
+    }
+  },
+  "about": {
+    "title": "About the Village",
+    "lead": "{{village}} is a small mountain village in northwestern Bulgaria, tucked into the valleys along the Zlatitsa River.",
+    "tocLabel": "In this section",
+    "sections": [
+      {
+        "heading": "Geographic Location",
+        "body": "The village of {{village}} is located in {{municipality}} Municipality, {{province}} Province, about {{distanceBerkovitsa}} km northwest of the town of Berkovitsa, {{distanceMontana}} km southwest of the city of Montana, and approximately {{distanceSofia}} km northwest of Sofia. The terrain is foothill country, covered with beech and oak forests, with an average elevation of {{elevation}} meters."
+      },
+      {
+        "heading": "Origin of the Name",
+        "body": "The name \"{{village}}\" derives from the Old Bulgarian verb \"kutam\" — to hide, to conceal. The village is indeed tucked away by the Zlatitsa River, amid several valleys, which for a long time kept it off the radar of chroniclers and writers — hidden, yet enduring."
+      },
+      {
+        "heading": "History",
+        "body": "The area around the village holds traces of an ancient settlement — not far away lie the remains of Kotenovtsi Fortress and a Thracian sanctuary, testament to the centuries-old history of this land at the foot of Stara Planina. According to Wikipedia, {{village}} had 2,940 inhabitants at the time of the Second Balkan War. The village has suffered devastation from disease and invasion at least three times throughout its history — each time rising again, like the phoenix."
+      },
+      {
+        "heading": "Localities and Nature",
+        "body": "The Zlatitsa River flows past the village — described by locals as \"as golden as it is bloody,\" owing to the vicissitudes of history. The surrounding area is dotted with places bearing evocative names: Zdravitsa, Zdravchenitsa, Tserovski Peak and Tserovski Valley, as well as Mŭrtvini — shaded spots where sunlight rarely reaches. Beech and oak forests encircle the village, and its proximity to Stara Planina makes it a starting point for travelers seeking clean air, mountain trails, and tranquility far from the noise of the city."
+      },
+      {
+        "heading": "Traditions and Culture",
+        "body": "{{village}} is known for its celebrated brass band music, its wealth of folk songs, and its haiduk traditions. Hard work and patience are considered defining traits of the local people — qualities forged by the demanding life of the mountain region."
+      }
+    ],
+    "timelineTitle": "Historical timeline",
+    "timeline": [
+      {
+        "id": "thracian",
+        "period": "Antiquity",
+        "title": "Thracian sanctuary and hilltop fortress",
+        "detail": "On the hill above the village stands a fortified cult site presumed to date from the Roman period. Early 20th-century excavations uncovered a marble Thracian Horseman plaque and Roman coins."
+      },
+      {
+        "id": "legends",
+        "period": "Oral heritage",
+        "title": "Three renewals of the settlement",
+        "detail": "Local memory records that the village endured three severe devastations from plague and conflict, rising each time within the shelter of the Zlatitsa valleys."
+      },
+      {
+        "id": "church",
+        "period": "1863",
+        "title": "Building of the Church of the Ascension of Christ",
+        "detail": "During the Bulgarian National Revival, villagers constructed the stone church at the heart of Kotenovtsi — a spiritual anchor for more than 160 years."
+      },
+      {
+        "id": "brass",
+        "period": "20th century",
+        "title": "The Kotenovtsi brass band tradition",
+        "detail": "Local musicians carried the village's name across northwestern Bulgaria, leading festive gatherings throughout the Berkovitsa region."
+      },
+      {
+        "id": "today",
+        "period": "Today",
+        "title": "A quiet haven in protected nature",
+        "detail": "With under 100 residents, Kotenovtsi preserves its authentic pace and welcomes hikers, history enthusiasts, and travelers seeking stillness."
+      }
+    ],
+    "toponymsTitle": "Glossary of local place names",
+    "toponymsLead": "Select a place name to explore its linguistic origin and local lore.",
+    "toponyms": [
+      {
+        "name": "Kotenovtsi ('kutam')",
+        "meaning": "Sheltered, hidden village",
+        "note": "Derived from the Old Bulgarian verb 'kutam' (to tuck away or shelter) — an apt description of how the valley shields the settlement."
+      },
+      {
+        "name": "Zlatitsa River",
+        "meaning": "River of gold",
+        "note": "Gold dust was once panned along its bed. Locals remember it in saying as 'as golden as it is bloody'."
+      },
+      {
+        "name": "Zdravitsa & Zdravchenitsa",
+        "meaning": "Places of wild geranium",
+        "note": "Shaded hollows and forest clearings rich in zdravets — the fragrant geranium symbolizing health and blessing in Bulgarian folklore."
+      },
+      {
+        "name": "Tserovski Peak",
+        "meaning": "Peak of Turkey oaks",
+        "note": "Rising to 425 m above sea level and named after 'tser' — the native mountain oak species covering its slopes."
+      },
+      {
+        "name": "Mŭrtvini",
+        "meaning": "Deep shaded hollows",
+        "note": "Wooded north-facing ravines where sunlight lingers only briefly, preserving cool air and dense mountain flora."
+      }
+    ]
+  },
+  "attractions": {
+    "title": "Attractions",
+    "lead": "Discover the historical and natural treasures of {{village}} and its surroundings.",
+    "sourceLabel": "Source",
+    "filters": {
+      "all": "All",
+      "heritage": "History & Shrines",
+      "nature": "Nature & Peaks",
+      "culture": "Architecture & Culture"
+    },
+    "countLabel": "Showing {{shown}} of {{total}}",
+    "detailsShow": "Visit details",
+    "detailsHide": "Hide details",
+    "copyCoords": "Copy GPS",
+    "copied": "Copied",
+    "viewOnMap": "View on map",
+    "items": [
+      {
+        "title": "Thracian Sanctuary and Fortress",
+        "text": "On a hill above the village stands a complex that researchers describe as a \"cult site, sanctuary, fortress, settlement\" — covering an area of about one decare (0.1 hectare). Excavations at the start of the last century uncovered a marble relief of the Thracian Horseman, a relief of a forest nymph, and Roman coins. The site is presumed to date from the Roman era.",
+        "citation": "V. Dobruski, \"The Thracian Horsemen and Other Rider Gods\" (1907)",
+        "citationUrl": "https://bulgariansanctuaries.com/2019/05/14/%d1%81%d0%b2%d0%b5%d1%82%d0%b8%d0%bb%d0%b8%d1%89%d0%b5-%d0%ba%d0%be%d1%82%d0%b5%d0%bd%d0%be%d0%b2%d1%86%d0%b8/",
+        "duration": "45–60 min walk",
+        "season": "Spring – Autumn",
+        "tip": "The hill north of the village commands sweeping views across the Zlatitsa valley."
+      },
+      {
+        "title": "Church of the Ascension of Christ",
+        "text": "The village church, built in 1863 — the spiritual heart of Kotenovtsi for more than a century and a half, and a witness to the National Revival era in this mountain region.",
+        "duration": "15–20 min in village",
+        "season": "Year-round",
+        "tip": "Notice the hand-dressed stone masonry, small belfry, and shaded churchyard."
+      },
+      {
+        "title": "The Zlatitsa River",
+        "text": "The river by which the village is tucked away — locals describe it as \"as golden as it is bloody.\" Its name is no accident: gold was once panned from its riverbed.",
+        "duration": "30 min walk",
+        "season": "Year-round",
+        "tip": "Especially photogenic at sunset and during spring snowmelt."
+      },
+      {
+        "title": "Tserovski Peak and Tserovski Valley",
+        "text": "Picturesque localities in the surrounding area, part of the network of trails through the beech and oak forests of Stara Planina.",
+        "duration": "1.5–2 hr hike",
+        "season": "May – October",
+        "tip": "The peak reaches 425 m; wear sturdy trail boots and carry an offline map."
+      },
+      {
+        "title": "Zdravitsa and Zdravchenitsa",
+        "text": "Localities named after zdravets (geranium) — a symbol of health and blessing in Bulgarian tradition.",
+        "duration": "1.5–2 hr walk",
+        "season": "Spring & Summer",
+        "tip": "Shaded woodland clearings ideal for peaceful botanical walks on warm days."
+      },
+      {
+        "title": "Trails in Stara Planina",
+        "text": "Routes through beech and oak forests, ideal for hiking and nature watching.",
+        "duration": "2–5 hours",
+        "season": "Spring – Autumn",
+        "tip": "Explore all mapped footpaths and ridge connectors inside our interactive map."
+      },
+      {
+        "title": "Traditional Village Architecture",
+        "text": "Authentic stone and timber houses, characteristic of villages in northwestern Bulgaria.",
+        "duration": "30–40 min stroll",
+        "season": "Year-round",
+        "tip": "Low dry-stone walls and clay-tiled eaves define the quiet village lanes."
+      }
+    ]
+  },
+  "gallery": {
+    "title": "Gallery",
+    "lead": "A visual portrait of nature, heritage, and daily quiet in {{village}}.",
+    "illustrativeNotice": "Images across the site are artistic illustrations for preview purposes and will soon be replaced with real photographs from the village.",
+    "illustrationLabel": "Illustration",
+    "illustrationDetail": "Artistic illustration — to be replaced with a real photograph",
+    "filters": {
+      "all": "All",
+      "nature": "Nature & Ridges",
+      "heritage": "Heritage & Village"
+    },
+    "openPhoto": "Open illustration: {{title}}",
+    "lightboxClose": "Close viewer",
+    "lightboxPrev": "Previous image",
+    "lightboxNext": "Next image",
+    "photos": [
+      "View of Stara Planina",
+      "Kotenovtsi Fortress and Sanctuary",
+      "Beech Forest",
+      "Village Street",
+      "The Village Church",
+      "Sunset over the Zlatitsa Valley"
+    ],
+    "descriptions": [
+      "Layers of green ridges in Western Stara Planina rising directly above the village valley.",
+      "Weathered stone ruins on the hilltop above Kotenovtsi preserve the site of the Thracian sanctuary.",
+      "Sun-dappled trails winding beneath tall silver-gray beech and oak trees in the protected area.",
+      "Traditional stone-and-timber Revival houses lined with blooming geraniums along a quiet lane.",
+      "The historic 1863 stone Church of the Ascension of Christ, standing watch over the village.",
+      "Golden evening light reflecting off the stones of the Zlatitsa River between forested slopes."
+    ]
+  },
+  "contacts": {
+    "title": "Contact & Map",
+    "lead": "Find {{village}} on the interactive topographic map and plan your journey.",
+    "infoTitle": "Address & Coordinates",
+    "addressVillage": "Village of {{village}}",
+    "addressMunicipality": "{{municipality}} Municipality",
+    "addressProvince": "{{province}} Province",
+    "addressPostal": "Postal code: {{postalCode}}",
+    "coordsLabel": "GPS coordinates",
+    "copyCoords": "Copy coordinates",
+    "copied": "Copied",
+    "note": "For administrative questions related to the village, you can contact the {{municipality}} Municipal Administration.",
+    "directions": {
+      "title": "How to get here",
+      "lead": "Select a starting city to view driving distance, estimated time, and route notes.",
+      "durationValue": "approx. {{minutes}} min",
+      "kmValue": "{{km}} km",
+      "openGoogleMaps": "Open in Google Maps",
+      "openOsm": "View on OpenStreetMap",
+      "origins": [
+        {
+          "id": "sofia",
+          "city": "From Sofia",
+          "route": "Sofia → Petrohan Pass (Road II-81) → Berkovitsa → Borovtsi → Kotenovtsi",
+          "note": "A scenic mountain drive over Petrohan Pass. Check winter pass conditions during snowy months."
+        },
+        {
+          "id": "montana",
+          "city": "From Montana",
+          "route": "Montana → road 81 toward Berkovitsa → turn onto road 817 for Kotenovtsi",
+          "note": "Smooth foothill drive along well-kept regional roads."
+        },
+        {
+          "id": "berkovitsa",
+          "city": "From Berkovitsa",
+          "route": "Berkovitsa → Borovtsi → Kotenovtsi",
+          "note": "A short drive winding through valleys at the foot of Western Stara Planina."
+        }
+      ]
+    },
+    "mapTitle": "Interactive map of the surroundings",
+    "mapDesc": "Explore a detailed map with Satellite, Map, Topo and Light layers, the protected area boundary, peak trails, the Zlatitsa River, and the Thracian sanctuary.",
+    "mapActivate": "Click to activate the map",
+    "mapOpen": "Open full screen",
+    "linksTitle": "Useful Links",
+    "linkMunicipality": "Berkovitsa Municipality — official website",
+    "linkWikipedia": "Kotenovtsi on Wikipedia",
+    "linkWikipediaUrl": "https://en.wikipedia.org/wiki/Kotenovtsi",
+    "inquiry": {
+      "title": "Prepare an inquiry",
+      "lead": "Have a question about trails, heritage, or historical records? Compose your message below and copy it ready to send.",
+      "nameLabel": "Your name",
+      "namePlaceholder": "Georgi Stefanov-Shumkin",
+      "topicLabel": "Topic",
+      "topics": [
+        "Hiking & trail conditions",
+        "History, genealogy & archives",
+        "Municipal administration & visit"
+      ],
+      "messageLabel": "Message",
+      "messagePlaceholder": "Write your question or note...",
+      "submitLabel": "Prepare & copy message",
+      "copied": "Message copied to clipboard",
+      "successText": "Ready! Paste the copied message directly into your email to Berkovitsa Municipality.",
+      "failedText": "Copying failed. Select your message text and copy it manually.",
+      "emailLabel": "Email the municipality"
+    }
+  },
+  "languageSwitcher": {
+    "label": "Language"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "body": "This page failed to load. Try reloading it.",
+    "reload": "Reload page"
+  }
+}

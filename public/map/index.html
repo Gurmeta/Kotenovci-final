@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Котеновци · Стара планина — интерактивна карта</title>
+<meta name="description" content="Интерактивна сателитна и топографска карта на Котеновци: тракийско светилище, крепост, пътеки в Стара планина и река Златица.">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="">
+</script>
+<style>
+  :root {
+    --glass-bg: rgba(14, 24, 18, 0.78);
+    --glass-bg-hover: rgba(24, 40, 30, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-highlight: rgba(255, 255, 255, 0.08);
+    --ink-light: #f6f4ee;
+    --ink-muted: rgba(246, 244, 238, 0.72);
+    --ink-subtle: rgba(246, 244, 238, 0.52);
+    --accent: #3d6b4f;
+    --accent-border: rgba(143, 211, 165, 0.48);
+    --gold: #f4c668;
+    --shadow: 0 10px 32px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    background: #101b14;
+    color: var(--ink-light);
+  }
+  #map { position: absolute; inset: 0; background: #101b14; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  .glass-panel {
+    position: absolute;
+    z-index: 1000;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
+    color: var(--ink-light);
+  }
+
+  /* Toolbar */
+  #bar {
+    position: absolute;
+    z-index: 1001;
+    top: 12px;
+    left: 60px;
+    right: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    pointer-events: none;
+  }
+  #bar > * { pointer-events: auto; }
+  .seg {
+    display: inline-flex;
+    padding: 4px;
+    gap: 3px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    border-radius: 11px;
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
+  }
+  .seg button, .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--ink-light);
+    white-space: nowrap;
+    transition: background-color .16s ease, color .16s ease, border-color .16s ease;
+  }
+  .seg button:hover, .chip:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .seg button[aria-pressed="true"], .chip[aria-pressed="true"] {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--accent-border);
+  }
+  .chip {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-highlight);
+    padding: 10px 13px;
+    border-radius: 11px;
+  }
+  .chip[aria-pressed="true"] { border-color: var(--accent-border); }
+  #bar svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  #bar .en { font-weight: 500; opacity: .72; font-size: 11px; }
+  .seg button[aria-pressed="true"] .en, .chip[aria-pressed="true"] .en { opacity: .9; }
+
+  /* Leaflet zoom control styled to match smoked glass */
+  .leaflet-bar {
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 11px !important;
+    overflow: hidden;
+    box-shadow: var(--shadow) !important;
+  }
+  .leaflet-bar a {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--ink-light) !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+  }
+  .leaflet-bar a:hover {
+    background: var(--glass-bg-hover) !important;
+  }
+  .leaflet-bar a:last-child { border-bottom: 0 !important; }
+  .leaflet-control-attribution {
+    background: rgba(14, 24, 18, 0.72) !important;
+    color: var(--ink-muted) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 8px 0 0 0;
+  }
+  .leaflet-control-attribution a { color: #b7e2c7 !important; }
+  .leaflet-control-scale-line {
+    background: var(--glass-bg) !important;
+    border-color: var(--glass-border) !important;
+    color: var(--ink-light) !important;
+    backdrop-filter: blur(10px);
+  }
+
+  /* Legend */
+  #legend {
+    top: 64px;
+    right: 14px;
+    width: 304px;
+    max-height: calc(100% - 128px);
+    overflow: auto;
+    padding: 15px 17px 16px;
+  }
+  #legend[hidden] { display: none; }
+  #legend h1 { font-size: 15.5px; margin: 0 0 2px; font-weight: 700; color: #ffffff; }
+  #legend .sub { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 12px; }
+  #legend h2 {
+    font-size: 11.5px;
+    letter-spacing: 0.2px;
+    color: var(--gold);
+    margin: 14px 0 8px;
+    font-weight: 600;
+  }
+  .lg { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 12px; color: var(--ink-light); }
+  .lg .sw { width: 22px; height: 12px; border-radius: 3px; flex: 0 0 auto; border: 1px solid rgba(255,255,255,0.28); }
+  .lg .sw.line { height: 3px; border-radius: 2px; border: none; }
+  .lg .sw.dash { height: 0; border-top: 2.5px dashed; background: none !important; border-radius: 0; }
+  .lg .sw.dot { width: 13px; height: 13px; border-radius: 50%; margin: 0 4px; }
+  .lg .en { display: block; font-size: 10.5px; color: var(--ink-muted); }
+  #legend .credits {
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 13px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    padding-top: 9px;
+    line-height: 1.55;
+  }
+
+  #info {
+    bottom: 36px;
+    left: 14px;
+    padding: 11px 15px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    max-width: 410px;
+    line-height: 1.52;
+  }
+  #info b { color: #ffffff; }
+  #info .coords-telemetry {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-variant-numeric: tabular-nums;
+    font-size: 11px;
+    color: #b7e2c7;
+  }
+
+  /* Custom map tooltips & popups */
+  .map-tag {
+    background: rgba(14, 24, 18, 0.84) !important;
+    color: #f6f4ee !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    border-radius: 6px !important;
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4) !important;
+    backdrop-filter: blur(8px);
+  }
+  .map-tag::before { display: none !important; }
+
+  .leaflet-popup-content-wrapper, .leaflet-popup-tip {
+    background: rgba(16, 26, 20, 0.92) !important;
+    color: #f6f4ee !important;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(12px);
+  }
+  .leaflet-popup-content { font-size: 12.5px; line-height: 1.5; margin: 12px 15px; }
+  .popup-title { font-weight: 700; font-size: 13.5px; color: #ffffff; margin-bottom: 3px; }
+  .popup-en { color: var(--ink-muted); font-size: 11.5px; }
+  .popup-meta { color: var(--gold); font-size: 11px; margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+  #status {
+    left: 50%;
+    bottom: 36px;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    font-size: 12px;
+    color: var(--ink-light);
+    max-width: min(92vw, 520px);
+    text-align: center;
+  }
+  #status[hidden] { display: none; }
+  #status.error { border-color: rgba(248, 113, 113, 0.55); color: #fecaca; }
+
+  #location-note {
+    right: 14px;
+    bottom: 28px;
+    z-index: 999;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    pointer-events: none;
+  }
+
+  /* Poster pop-up */
+  #poster-dialog {
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    overflow: hidden;
+    max-width: 94vw;
+    max-height: 94vh;
+    background: #141e17;
+    box-shadow: var(--shadow);
+  }
+  #poster-dialog::backdrop { background: rgba(10, 16, 12, 0.78); backdrop-filter: blur(6px); }
+  #poster-img { display: block; max-width: 94vw; max-height: 94vh; width: auto; height: auto; }
+  #poster-close { position: absolute; top: 10px; right: 10px; }
+
+  @media (max-width: 760px) {
+    #bar { left: 56px; gap: 6px; }
+    #bar .en, .chip .lbl { display: none; }
+    .chip { padding: 9px 10px; }
+    .seg button, .chip { padding: 8px 9px; }
+    #legend {
+      top: auto;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      width: auto;
+      max-height: 48%;
+    }
+    #info { display: none; }
+  }
+  @media (max-width: 420px) {
+    #bar .seg { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
+    .seg button { justify-content: center; }
+  }
+  @media (max-height: 700px) { #info { display: none; } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="bar" role="toolbar" aria-label="Контроли на картата / Map controls">
+  <div class="seg" role="group" aria-label="Подложка / Basemap">
+    <button type="button" data-base="sat" aria-pressed="true">Сателит <span class="en">Satellite</span></button>
+    <button type="button" data-base="map" aria-pressed="false">Карта <span class="en">Map</span></button>
+    <button type="button" data-base="topo" aria-pressed="false">Топо <span class="en">Topo</span></button>
+    <button type="button" data-base="light" aria-pressed="false">Светла <span class="en">Light</span></button>
+  </div>
+  <button type="button" class="chip" id="btn-trails" aria-pressed="true" aria-label="Пътеки / Trails">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l4-4 4 2 6-8 4 2"/></svg>
+    <span class="lbl">Пътеки</span> <span class="en">Trails</span>
+  </button>
+  <button type="button" class="chip" id="btn-poi" aria-pressed="true" aria-label="Забележителности / POI">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>
+    <span class="lbl">Обекти</span> <span class="en">POI</span>
+  </button>
+  <button type="button" class="chip" id="btn-legend" aria-pressed="true" aria-controls="legend" aria-label="Легенда / Legend">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+    <span class="lbl">Легенда</span> <span class="en">Legend</span>
+  </button>
+  <button type="button" class="chip" id="btn-poster" aria-haspopup="dialog" aria-label="Постер / Poster">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>
+    <span class="lbl">Схема</span> <span class="en">Poster</span>
+  </button>
+</div>
+
+<dialog id="poster-dialog" aria-label="Схема / Poster">
+  <button type="button" class="chip" id="poster-close" aria-label="Затвори / Close">&#10005;</button>
+  <img id="poster-img" alt="Схематична карта на Котеновци и околностите / Schematic map of Kotenovtsi and its surroundings">
+</dialog>
+
+<div id="location-note" class="glass-panel">Местоположението варира · Locations may vary</div>
+
+<div id="status" class="glass-panel" hidden role="status" aria-live="polite"></div>
+
+<div class="glass-panel" id="legend">
+  <h1>Котеновци · Стара планина</h1>
+  <div class="sub">Kotenovtsi · 43.2872° N, 23.0718° E · 343 м</div>
+
+  <h2>Маршрути и водни течения</h2>
+  <div class="lg"><span class="sw dash" style="border-color:#f4c668"></span>
+    <span>Планински пътеки<span class="en">Mountain hiking trails</span></span></div>
+  <div class="lg"><span class="sw dash" style="border-color:#d4e7d0"></span>
+    <span>Горски път към светилището<span class="en">Forest track to sanctuary</span></span></div>
+  <div class="lg"><span class="sw line" style="background:#54a8ff"></span>
+    <span>Река Златица и потоци<span class="en">Zlatitsa River & streams</span></span></div>
+  <div class="lg"><span class="sw line" style="background:#f97343"></span>
+    <span>Пътища в района<span class="en">Regional & local roads</span></span></div>
+  <div class="lg"><span class="sw dash" style="border-color:#ef6c57"></span>
+    <span>Граница защитена зона<span class="en">Western Balkan protected zone boundary</span></span></div>
+
+  <h2>Ключови обекти</h2>
+  <div class="lg"><span class="sw dot" style="background:#d9483b;border-color:#fff"></span>
+    <span>Тракийско светилище и крепост<span class="en">Thracian sanctuary & fortress</span></span></div>
+  <div class="lg"><span class="sw dot" style="background:#4ade80;border-color:#fff"></span>
+    <span>Село Котеновци (343 м)<span class="en">Village of Kotenovtsi</span></span></div>
+  <div class="lg"><span class="sw" style="background:none;border:none;text-align:center;color:#f4c668;font-size:13px">▲</span>
+    <span>Церовски връх (425 м) и Тодорика (340 м)<span class="en">Mountain peaks</span></span></div>
+  <div class="lg"><span class="sw" style="background:none;border:none;text-align:center;color:#fcd34d;font-size:12px">✚</span>
+    <span>Църква „Възнесение Христово“ (1863)<span class="en">Ascension of Christ Church</span></span></div>
+  <div class="lg"><span class="sw" style="background:none;border:none;text-align:center;color:#60a5fa;font-size:12px">●</span>
+    <span>Извор Златица и местности<span class="en">Springs & named valleys</span></span></div>
+
+  <div class="credits">
+    Маршрутите и очертанията са ориентировъчни по местни данни.<br>
+    Подложки: © Esri · © OpenStreetMap · © OpenTopoMap (CC-BY-SA)
+  </div>
+</div>
+
+<div class="glass-panel" id="info">
+  <b>Котеновци</b> — село в община Берковица, област Монтана, в полите на Стара планина край река Златица.
+  Натиснете върху произволна пътека или маркер за информация и разстояние.
+  <div class="coords-telemetry" id="coords-telemetry">43.28719° N · 23.07184° E · 343 м н.в.</div>
+</div>
+
+<script>
+// Copy of data.json, used to draw the map before the file has loaded.
+var EMBEDDED_GEOJSON = {
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "id": "protected", "class": "protected", "name": "Защитена зона „Западна Стара планина и Предбалкан“", "name_en": "Western Balkan & Fore-Balkan protected area" },
+      "geometry": { "type": "Polygon", "coordinates": [[[23.032,43.264],[23.060,43.261],[23.095,43.264],[23.112,43.278],[23.110,43.314],[23.088,43.327],[23.052,43.326],[23.030,43.306],[23.028,43.280],[23.032,43.264]]] }
+    },
+    { "type": "Feature", "properties": { "id": "architecture", "class": "poi", "kind": "village", "ele": "343", "name": "Село Котеновци", "name_en": "Village of Kotenovtsi" }, "geometry": { "type": "Point", "coordinates": [23.07184, 43.28719] } },
+    { "type": "Feature", "properties": { "id": "sanctuary", "class": "poi", "kind": "thracian_sanctuary_fortress", "ele": "410", "name": "Тракийско светилище и крепост", "name_en": "Thracian Sanctuary and Fortress" }, "geometry": { "type": "Point", "coordinates": [23.07098, 43.29946] } },
+    { "type": "Feature", "properties": { "id": "church", "class": "poi", "kind": "church", "ele": "340", "name": "Църква „Възнесение Христово“ (1863)", "name_en": "Ascension of Christ Church (1863)" }, "geometry": { "type": "Point", "coordinates": [23.07250, 43.28660] } },
+    { "type": "Feature", "properties": { "id": "tserovski", "class": "poi", "kind": "peak", "name": "Церовски връх", "name_en": "Tserovski Peak", "ele": "425" }, "geometry": { "type": "Point", "coordinates": [23.0560, 43.3140] } },
+    { "type": "Feature", "properties": { "id": "todorika", "class": "poi", "kind": "peak", "name": "Връх Тодорика", "name_en": "Todorika Peak", "ele": "340" }, "geometry": { "type": "Point", "coordinates": [23.0820, 43.3050] } },
+    { "type": "Feature", "properties": { "id": "zdravitsa", "class": "poi", "kind": "locality", "ele": "480", "name": "Местност Здравица", "name_en": "Zdravitsa locality (wild geranium)" }, "geometry": { "type": "Point", "coordinates": [23.0610, 43.2920] } },
+    { "type": "Feature", "properties": { "id": "zdravchenitsa", "class": "poi", "kind": "locality", "ele": "435", "name": "Местност Здравченица", "name_en": "Zdravchenitsa locality" }, "geometry": { "type": "Point", "coordinates": [23.0650, 43.2780] } },
+    { "type": "Feature", "properties": { "id": "tserovski-dol", "class": "poi", "kind": "locality", "ele": "560", "name": "Церовски дол", "name_en": "Tserovski Valley" }, "geometry": { "type": "Point", "coordinates": [23.0490, 43.3060] } },
+    { "type": "Feature", "properties": { "id": "martvini", "class": "poi", "kind": "locality", "ele": "380", "name": "Местност Мъртвини", "name_en": "Mŭrtvini shaded hollow" }, "geometry": { "type": "Point", "coordinates": [23.0800, 43.3180] } },
+    { "type": "Feature", "properties": { "id": "spring-zlatitsa", "class": "poi", "kind": "spring", "ele": "385", "name": "Извор Златица", "name_en": "Zlatitsa spring" }, "geometry": { "type": "Point", "coordinates": [23.0660, 43.2830] } },
+    { "type": "Feature", "properties": { "id": "zlatitsa", "class": "river", "name": "Река Златица", "name_en": "Zlatitsa River" }, "geometry": { "type": "LineString", "coordinates": [[23.0490,43.3190],[23.0550,43.3095],[23.0610,43.3010],[23.0665,43.2935],[23.0702,43.2882],[23.0736,43.2825],[23.0805,43.2760],[23.0885,43.2700],[23.0990,43.2625]] } },
+    { "type": "Feature", "properties": { "id": "stream-zdravchenitsa", "class": "stream", "name": "Здравченишки поток", "name_en": "Zdravchenitsa stream" }, "geometry": { "type": "LineString", "coordinates": [[23.0650,43.2780],[23.0672,43.2815],[23.0695,43.2852],[23.0716,43.2870]] } },
+    { "type": "Feature", "properties": { "id": "stream-tserovski", "class": "stream", "name": "Церовски поток", "name_en": "Tserovski stream" }, "geometry": { "type": "LineString", "coordinates": [[23.0490,43.3060],[23.0545,43.3015],[23.0615,43.2955],[23.0675,43.2915]] } },
+    { "type": "Feature", "properties": { "id": "road-main", "class": "major", "name": "Път II-81 · Монтана — Берковица", "name_en": "Road II-81 · Montana — Berkovitsa" }, "geometry": { "type": "LineString", "coordinates": [[23.030,43.2815],[23.052,43.2830],[23.078,43.2818],[23.102,43.2800],[23.122,43.2780]] } },
+    { "type": "Feature", "properties": { "id": "road-zdravchenitsa", "class": "minor", "name": "Котеновци — Здравченица", "name_en": "Kotenovtsi — Zdravchenitsa road" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0694,43.2845],[23.0672,43.2812],[23.0650,43.2780]] } },
+    { "type": "Feature", "properties": { "id": "road-berkovitsa", "class": "minor", "name": "Отклонение Котеновци — Боровци — Берковица", "name_en": "Kotenovtsi — Borovtsi — Berkovitsa road" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0770,43.2852],[23.0840,43.2830],[23.0950,43.2815],[23.1120,43.2805]] } },
+    { "type": "Feature", "properties": { "id": "track-sanctuary", "class": "track", "name": "Горски път към Тракийското светилище (~45 мин)", "name_en": "Forest track to Thracian Sanctuary (~45 min)" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0706,43.2905],[23.0696,43.2938],[23.0702,43.2968],[23.0710,43.2995]] } },
+    { "type": "Feature", "properties": { "id": "trails", "class": "trail", "name": "Пътека към Церовски връх (425 м · 1,5–2 ч)", "name_en": "Trail to Tserovski Peak (425 m · 1.5–2 h)" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0692,43.2912],[23.0674,43.2955],[23.0650,43.3005],[23.0615,43.3055],[23.0585,43.3102],[23.0560,43.3140]] } },
+    { "type": "Feature", "properties": { "id": "trail-zdravitsa", "class": "trail", "name": "Пътека към местност Здравица (1.5 ч)", "name_en": "Trail to Zdravitsa meadow (1.5 h)" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0682,43.2896],[23.0646,43.2915],[23.0610,43.2920]] } },
+    { "type": "Feature", "properties": { "id": "trail-todorika", "class": "trail", "name": "Билен маршрут към връх Тодорика (340 м)", "name_en": "Ridge route to Todorika Peak (340 m)" }, "geometry": { "type": "LineString", "coordinates": [[23.0718,43.2872],[23.0748,43.2914],[23.0778,43.2962],[23.0802,43.3008],[23.0820,43.3050]] } },
+    { "type": "Feature", "properties": { "id": "trail-martvini", "class": "trail", "name": "Пътека към местност Мъртвини", "name_en": "Trail to Mŭrtvini valley" }, "geometry": { "type": "LineString", "coordinates": [[23.0710,43.2995],[23.0745,43.3052],[23.0775,43.3118],[23.0800,43.3180]] } }
+  ]
+};
+
+var BOUNDS = [[43.260, 23.035], [43.324, 23.108]];
+var map = L.map('map', {
+  zoomControl: true,
+  attributionControl: true,
+  maxZoom: 18,
+  zoomSnap: 0.25,
+  preferCanvas: true
+}).setView([43.292, 23.072], 13.5);
+
+var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+var ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+var BASEMAPS = {
+  sat: L.tileLayer(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 18, maxZoom: 18,
+    attribution: 'Tiles &copy; Esri, Maxar, Earthstar Geographics'
+  }),
+  map: L.tileLayer(ESRI + 'World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 18, maxZoom: 18,
+    attribution: 'Tiles &copy; Esri, USGS, HERE'
+  }),
+  topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+    subdomains: 'abc', maxNativeZoom: 17, maxZoom: 18,
+    attribution: OSM_ATTR + ' | OpenTopoMap'
+  }),
+  light: L.tileLayer(ESRI + 'Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 16, maxZoom: 18,
+    attribution: 'Tiles &copy; Esri · ' + OSM_ATTR
+  })
+};
+
+var currentBase = null;
+var dataLayerGroup = L.layerGroup().addTo(map);
+var trailGroups = [];
+var poiGroups = [];
+var layersById = {};
+
+function setBasemap(name) {
+  if (!BASEMAPS[name] || currentBase === name) return;
+  if (currentBase) map.removeLayer(BASEMAPS[currentBase]);
+  BASEMAPS[name].addTo(map).bringToBack();
+  currentBase = name;
+  document.querySelectorAll('[data-base]').forEach(function(b) {
+    b.setAttribute('aria-pressed', String(b.dataset.base === name));
+  });
+  try { localStorage.setItem('kotenovci-base', name); } catch (e) {}
+}
+
+var savedBase = 'sat';
+try { savedBase = localStorage.getItem('kotenovci-base') || savedBase; } catch (e) {}
+setBasemap(BASEMAPS[savedBase] ? savedBase : 'sat');
+document.querySelectorAll('[data-base]').forEach(function(b) {
+  b.addEventListener('click', function() { setBasemap(b.dataset.base); });
+});
+
+// Legend: open on wide desktop, compact toggle on phones
+var legend = document.getElementById('legend');
+var legendBtn = document.getElementById('btn-legend');
+function setLegend(open) {
+  legend.hidden = !open;
+  legendBtn.setAttribute('aria-pressed', String(open));
+}
+setLegend(!window.matchMedia('(max-width: 760px), (max-height: 680px)').matches);
+legendBtn.addEventListener('click', function() { setLegend(legend.hidden); });
+
+// Poster dialog
+var posterDialog = document.getElementById('poster-dialog');
+document.getElementById('btn-poster').addEventListener('click', function() {
+  var img = document.getElementById('poster-img');
+  if (!img.getAttribute('src')) img.src = 'poster.svg';
+  posterDialog.showModal();
+});
+posterDialog.addEventListener('click', function(e) {
+  if (e.target === posterDialog || e.target.id === 'poster-close') posterDialog.close();
+});
+
+// Show the pointer coordinates in the info panel
+var telemetryEl = document.getElementById('coords-telemetry');
+map.on('mousemove', function(e) {
+  if (!telemetryEl) return;
+  telemetryEl.textContent =
+    e.latlng.lat.toFixed(5) + '° N · ' + e.latlng.lng.toFixed(5) + '° E · Мащаб z' + map.getZoom().toFixed(1);
+});
+
+function bindGroupToggle(buttonId, getGroup) {
+  var btn = document.getElementById(buttonId);
+  btn.addEventListener('click', function() {
+    var willShow = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(willShow));
+    getGroup().forEach(function(layer) {
+      if (willShow) layer.addTo(map);
+      else map.removeLayer(layer);
+    });
+  });
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function(c) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function popupFor(f) {
+  var p = f.properties;
+  var title = esc(p.name || p.class);
+  var en = esc(p.name_en || '');
+  var meta = [];
+  if (p.ele) meta.push(esc(p.ele) + ' м н.в.');
+  if (f.geometry.type === 'Point') {
+    meta.push(f.geometry.coordinates[1].toFixed(5) + ', ' + f.geometry.coordinates[0].toFixed(5));
+  }
+  return '<div class="popup-title">' + title + '</div>' +
+         (en && en !== title ? '<div class="popup-en">' + en + '</div>' : '') +
+         (meta.length ? '<div class="popup-meta">' + meta.join(' · ') + '</div>' : '');
+}
+
+var styles = {
+  protected: { color: '#ef6c57', weight: 1.8, dashArray: '8 6', fillColor: '#ef6c57', fillOpacity: 0.03 },
+  river:     { color: '#54a8ff', weight: 3.2, opacity: 0.94 },
+  stream:    { color: '#7cc0ff', weight: 1.6, opacity: 0.85 },
+  major:     { color: '#f97343', weight: 3.2, opacity: 0.9 },
+  minor:     { color: '#eab308', weight: 1.9, opacity: 0.88 },
+  track:     { color: '#d4e7d0', weight: 2.2, dashArray: '5 5', opacity: 0.92 },
+  trail:     { color: '#f4c668', weight: 2.8, dashArray: '7 5', opacity: 0.98 }
+};
+
+var haloStyles = {
+  river: { color: 'rgba(10, 18, 28, 0.72)', weight: 6, interactive: false },
+  track: { color: 'rgba(10, 18, 13, 0.72)', weight: 5, interactive: false },
+  trail: { color: 'rgba(10, 18, 13, 0.78)', weight: 5.5, interactive: false }
+};
+
+function makeDotIcon(bg, size, labelHtml) {
+  return L.divIcon({
+    className: '',
+    html: '<div style="width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:' + bg + ';border:2px solid #ffffff;box-shadow:0 2px 8px rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700">' + (labelHtml || '') + '</div>',
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2]
+  });
+}
+
+var peakIcon = L.divIcon({
+  className: '',
+  html: '<div style="font-size:15px;color:#f4c668;text-shadow:0 1px 4px #000,0 0 6px #000">▲</div>',
+  iconSize: [16, 16], iconAnchor: [8, 8]
+});
+var villageIcon = makeDotIcon('#2f855a', 16, '');
+var sanctuaryIcon = makeDotIcon('#c84b31', 16, '◈');
+var churchIcon = makeDotIcon('#b7791f', 16, '✚');
+var springIcon = makeDotIcon('#2563eb', 11, '');
+var localityIcon = makeDotIcon('#475569', 10, '');
+
+function buildLayers(geojson) {
+  dataLayerGroup.clearLayers();
+  trailGroups = [];
+  poiGroups = [];
+  layersById = {};
+
+  var byClass = {};
+  (geojson.features || []).forEach(function(f) {
+    var c = f.properties.class || 'other';
+    (byClass[c] = byClass[c] || []).push(f);
+  });
+
+  // Areas, roads, water and trails; dark halos keep lines readable on satellite imagery
+  ['protected', 'major', 'minor', 'stream', 'river', 'track', 'trail'].forEach(function(c) {
+    var list = byClass[c];
+    if (!list || !styles[c]) return;
+
+    if (haloStyles[c]) {
+      var halo = L.geoJSON({ type: 'FeatureCollection', features: list }, { style: haloStyles[c] });
+      halo.addTo(dataLayerGroup);
+      if (c === 'trail' || c === 'track') trailGroups.push(halo);
+    }
+
+    var layer = L.geoJSON({ type: 'FeatureCollection', features: list }, {
+      style: styles[c],
+      onEachFeature: function(f, lyr) {
+        lyr.bindPopup(popupFor(f));
+        if (f.properties.id) layersById[f.properties.id] = lyr;
+        if (c === 'trail' || c === 'track' || c === 'river') {
+          lyr.bindTooltip(esc(f.properties.name), { sticky: true, className: 'map-tag' });
+        }
+      }
+    });
+    layer.addTo(dataLayerGroup);
+    if (c === 'trail' || c === 'track') trailGroups.push(layer);
+  });
+
+  if (byClass['poi']) {
+    var poiLayer = L.geoJSON({ type: 'FeatureCollection', features: byClass['poi'] }, {
+      pointToLayer: function(f, latlng) {
+        var k = (f.properties.kind || '').toLowerCase();
+        if (k.indexOf('peak') >= 0) return L.marker(latlng, { icon: peakIcon });
+        if (k.indexOf('village') >= 0) return L.marker(latlng, { icon: villageIcon });
+        if (k.indexOf('sanctuary') >= 0 || k.indexOf('thracian') >= 0) return L.marker(latlng, { icon: sanctuaryIcon });
+        if (k.indexOf('church') >= 0) return L.marker(latlng, { icon: churchIcon });
+        if (k.indexOf('spring') >= 0) return L.marker(latlng, { icon: springIcon });
+        return L.marker(latlng, { icon: localityIcon });
+      },
+      onEachFeature: function(f, lyr) {
+        lyr.bindPopup(popupFor(f));
+        if (f.properties.id) layersById[f.properties.id] = lyr;
+
+        // Show clean permanent glass tags on major landmarks so satellite map is instantly readable
+        var k = (f.properties.kind || '').toLowerCase();
+        var isMajorPoi = k.indexOf('village') >= 0 || k.indexOf('sanctuary') >= 0 || k.indexOf('peak') >= 0 || k.indexOf('church') >= 0;
+        var label = f.properties.ele && k.indexOf('peak') >= 0
+          ? esc(f.properties.name) + ' · ' + esc(f.properties.ele) + ' м'
+          : esc(f.properties.name);
+        lyr.bindTooltip(label, {
+          permanent: isMajorPoi,
+          direction: k.indexOf('church') >= 0 ? 'bottom' : 'top',
+          offset: [0, k.indexOf('church') >= 0 ? 10 : -10],
+          className: 'map-tag'
+        });
+      }
+    }).addTo(dataLayerGroup);
+    poiGroups.push(poiLayer);
+
+    // Dashed ring around the sanctuary and fortress
+    var sanctuaryList = byClass['poi'].filter(function(f) {
+      return (f.properties.kind || '').toLowerCase().indexOf('sanctuary') >= 0;
+    });
+    if (sanctuaryList.length) {
+      var ring = L.geoJSON({ type: 'FeatureCollection', features: sanctuaryList }, {
+        pointToLayer: function(f, latlng) {
+          return L.circleMarker(latlng, {
+            radius: 17, color: '#f4c668', fill: false, weight: 1.5, opacity: 0.85, dashArray: '4 4', interactive: false
+          });
+        }
+      }).addTo(dataLayerGroup);
+      poiGroups.push(ring);
+    }
+  }
+
+  if (document.getElementById('btn-trails').getAttribute('aria-pressed') !== 'true') {
+    trailGroups.forEach(function(l) { map.removeLayer(l); });
+  }
+  if (document.getElementById('btn-poi').getAttribute('aria-pressed') !== 'true') {
+    poiGroups.forEach(function(l) { map.removeLayer(l); });
+  }
+}
+
+bindGroupToggle('btn-trails', function() { return trailGroups; });
+bindGroupToggle('btn-poi', function() { return poiGroups; });
+L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
+
+function fitStudyArea() {
+  var wide = !window.matchMedia('(max-width: 760px)').matches;
+  var right = wide && !legend.hidden ? legend.offsetWidth + 32 : 24;
+  map.fitBounds(BOUNDS, { paddingTopLeft: [24, 68], paddingBottomRight: [right, 34] });
+}
+
+function focusRequestedTarget() {
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var focusId = params.get('focus');
+    if (focusId && layersById[focusId]) {
+      var target = layersById[focusId];
+      if (target.getLatLng) {
+        map.setView(target.getLatLng(), 15.2, { animate: true });
+      } else if (target.getBounds) {
+        map.fitBounds(target.getBounds(), { padding: [70, 70], maxZoom: 15 });
+      }
+      setTimeout(function() { target.openPopup(); }, 250);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+// Render immediately with embedded data so map is responsive even before any external fetch
+buildLayers(EMBEDDED_GEOJSON);
+if (!focusRequestedTarget()) {
+  fitStudyArea();
+}
+
+// Optionally refresh from data.json if reachable
+fetch('./data.json')
+  .then(function(r) { return r.ok ? r.json() : null; })
+  .then(function(remote) {
+    if (remote && Array.isArray(remote.features) && remote.features.length) {
+      buildLayers(remote);
+    }
+  })
+  .catch(function() { /* embedded synced data stays active */ });
+</script>
+</body>
+</html>

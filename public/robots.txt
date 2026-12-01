@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gurmeta.github.io/Kotenovci-final/sitemap.xml

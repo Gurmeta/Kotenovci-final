@@ -1,0 +1,189 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "protected",
+        "class": "protected",
+        "name": "Защитена зона „Западна Стара планина и Предбалкан“",
+        "name_en": "Western Balkan & Fore-Balkan protected area"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [23.032, 43.264], [23.060, 43.261], [23.095, 43.264], [23.112, 43.278],
+          [23.110, 43.314], [23.088, 43.327], [23.052, 43.326], [23.030, 43.306],
+          [23.028, 43.280], [23.032, 43.264]
+        ]]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "id": "architecture", "class": "poi", "kind": "village", "ele": "343", "name": "Село Котеновци", "name_en": "Village of Kotenovtsi" },
+      "geometry": { "type": "Point", "coordinates": [23.07184, 43.28719] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "sanctuary", "class": "poi", "kind": "thracian_sanctuary_fortress", "ele": "410", "name": "Тракийско светилище и крепост", "name_en": "Thracian Sanctuary and Fortress" },
+      "geometry": { "type": "Point", "coordinates": [23.07098, 43.29946] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "church", "class": "poi", "kind": "church", "ele": "340", "name": "Църква „Възнесение Христово“ (1863)", "name_en": "Ascension of Christ Church (1863)" },
+      "geometry": { "type": "Point", "coordinates": [23.07250, 43.28660] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "tserovski", "class": "poi", "kind": "peak", "name": "Церовски връх", "name_en": "Tserovski Peak", "ele": "425" },
+      "geometry": { "type": "Point", "coordinates": [23.0560, 43.3140] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "todorika", "class": "poi", "kind": "peak", "name": "Връх Тодорика", "name_en": "Todorika Peak", "ele": "340" },
+      "geometry": { "type": "Point", "coordinates": [23.0820, 43.3050] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zdravitsa", "class": "poi", "kind": "locality", "ele": "480", "name": "Местност Здравица", "name_en": "Zdravitsa locality (wild geranium)" },
+      "geometry": { "type": "Point", "coordinates": [23.0610, 43.2920] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "zdravchenitsa", "class": "poi", "kind": "locality", "ele": "435", "name": "Местност Здравченица", "name_en": "Zdravchenitsa locality" },
+      "geometry": { "type": "Point", "coordinates": [23.0650, 43.2780] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "tserovski-dol", "class": "poi", "kind": "locality", "ele": "560", "name": "Церовски дол", "name_en": "Tserovski Valley" },
+      "geometry": { "type": "Point", "coordinates": [23.0490, 43.3060] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "martvini", "class": "poi", "kind": "locality", "ele": "380", "name": "Местност Мъртвини", "name_en": "Mŭrtvini shaded hollow" },
+      "geometry": { "type": "Point", "coordinates": [23.0800, 43.3180] }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "spring-zlatitsa", "class": "poi", "kind": "spring", "ele": "385", "name": "Извор Златица", "name_en": "Zlatitsa spring" },
+      "geometry": { "type": "Point", "coordinates": [23.0660, 43.2830] }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "id": "zlatitsa", "class": "river", "name": "Река Златица", "name_en": "Zlatitsa River" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0490, 43.3190], [23.0550, 43.3095], [23.0610, 43.3010],
+          [23.0665, 43.2935], [23.0702, 43.2882], [23.0736, 43.2825],
+          [23.0805, 43.2760], [23.0885, 43.2700], [23.0990, 43.2625]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "stream-zdravchenitsa", "class": "stream", "name": "Здравченишки поток", "name_en": "Zdravchenitsa stream" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0650, 43.2780], [23.0672, 43.2815], [23.0695, 43.2852], [23.0716, 43.2870]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "stream-tserovski", "class": "stream", "name": "Церовски поток", "name_en": "Tserovski stream" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0490, 43.3060], [23.0545, 43.3015], [23.0615, 43.2955], [23.0675, 43.2915]
+        ]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "id": "road-main", "class": "major", "name": "Път II-81 · Монтана — Берковица", "name_en": "Road II-81 · Montana — Berkovitsa" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.030, 43.2815], [23.052, 43.2830], [23.078, 43.2818], [23.102, 43.2800], [23.122, 43.2780]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "road-zdravchenitsa", "class": "minor", "name": "Котеновци — Здравченица", "name_en": "Kotenovtsi — Zdravchenitsa road" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0694, 43.2845], [23.0672, 43.2812], [23.0650, 43.2780]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "road-berkovitsa", "class": "minor", "name": "Отклонение Котеновци — Боровци — Берковица", "name_en": "Kotenovtsi — Borovtsi — Berkovitsa road" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0770, 43.2852], [23.0840, 43.2830], [23.0950, 43.2815], [23.1120, 43.2805]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "track-sanctuary", "class": "track", "name": "Горски път към Тракийското светилище (~45 мин)", "name_en": "Forest track to Thracian Sanctuary (~45 min)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0706, 43.2905], [23.0696, 43.2938], [23.0702, 43.2968], [23.0710, 43.2995]
+        ]
+      }
+    },
+
+    {
+      "type": "Feature",
+      "properties": { "id": "trails", "class": "trail", "name": "Пътека към Церовски връх (425 м · 1,5–2 ч)", "name_en": "Trail to Tserovski Peak (425 m · 1.5–2 h)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0692, 43.2912], [23.0674, 43.2955],
+          [23.0650, 43.3005], [23.0615, 43.3055], [23.0585, 43.3102], [23.0560, 43.3140]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "trail-zdravitsa", "class": "trail", "name": "Пътека към местност Здравица (1.5 ч)", "name_en": "Trail to Zdravitsa meadow (1.5 h)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0682, 43.2896], [23.0646, 43.2915], [23.0610, 43.2920]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "trail-todorika", "class": "trail", "name": "Билен маршрут към връх Тодорика (340 м)", "name_en": "Ridge route to Todorika Peak (340 m)" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0718, 43.2872], [23.0748, 43.2914], [23.0778, 43.2962], [23.0802, 43.3008], [23.0820, 43.3050]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "id": "trail-martvini", "class": "trail", "name": "Пътека към местност Мъртвини", "name_en": "Trail to Mŭrtvini valley" },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.0710, 43.2995], [23.0745, 43.3052], [23.0775, 43.3118], [23.0800, 43.3180]
+        ]
+      }
+    }
+  ]
+}

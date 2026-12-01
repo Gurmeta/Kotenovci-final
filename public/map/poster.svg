@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="1600" height="1100" fill="#f5f1e6"/>
+<defs>
+<pattern id="forest" width="6" height="6" patternUnits="userSpaceOnUse">
+<rect width="6" height="6" fill="#cfe1c4"/>
+<circle cx="3" cy="3" r="1.2" fill="#8fae86" opacity="0.55"/>
+</pattern>
+<pattern id="farm" width="10" height="10" patternUnits="userSpaceOnUse">
+<rect width="10" height="10" fill="#f0ecd9"/>
+<line x1="0" y1="0" x2="10" y2="10" stroke="#d8d2b4" stroke-width="0.4" opacity="0.5"/>
+</pattern>
+<pattern id="protected" width="8" height="8" patternUnits="userSpaceOnUse">
+<rect width="8" height="8" fill="#a8321f" opacity="0.10"/>
+<circle cx="4" cy="4" r="1" fill="#a8321f" opacity="0.35"/>
+</pattern>
+</defs>
+<rect x="0" y="0" width="1600" height="80" fill="#2f4a3c"/>
+<text x="80" y="48" fill="#f7f3ea" font-size="28" font-weight="700" letter-spacing="0.5">КОТЕНОВЦИ · СТАРА ПЛАНИНА</text>
+<text x="80" y="72" fill="#c8dfc0" font-size="14" font-weight="500">Топографска карта · Kotenovtsi topographic map</text>
+<text x="1520" y="48" fill="#f7f3ea" font-size="14" font-weight="500" text-anchor="end">Схематична карта по местни сведения · Schematic map</text>
+<text x="1520" y="68" fill="#c8dfc0" font-size="11" text-anchor="end">Височини / Elevation 340 – 560 m · Мащаб ~1:30 000</text>
+<rect x="0" y="1020" width="1600" height="80" fill="#2f4a3c"/>
+<text x="80" y="1052" fill="#f7f3ea" font-size="13" font-weight="500">Село в община Берковица, област Монтана — 343 m н.в. · 26 km от Берковица · 107 km от София</text>
+<text x="80" y="1072" fill="#c8dfc0" font-size="11">A village in Berkovitsa municipality, Montana Province — at the foot of Stara Planina, by the Zlatitsa River.</text>
+<polygon points="80.0,1020.0 1520.0,1020.0 1520.0,80.0 80.0,80.0 80.0,1020.0" fill="url(#protected)" stroke="#a8321f" stroke-width="1.6" stroke-dasharray="6 3"/>
+<polygon points="822.7,684.3 913.7,684.3 913.7,623.9 822.7,623.9 822.7,684.3" fill="#ddd9d2" stroke="#b6b1a8" stroke-width="0.6"/>
+<polygon points="383.2,617.1 1520.0,617.1 1520.0,80.0 383.2,80.0 383.2,617.1" fill="url(#forest)" stroke="#8fae86" stroke-width="0.8"/>
+<polygon points="383.2,1020.0 1520.0,1020.0 1520.0,617.1 383.2,617.1 383.2,1020.0" fill="url(#farm)" stroke="#d8d2b4" stroke-width="0.8"/>
+<path d="M 80.0,846.7 L 110.0,850.0 L 140.0,851.0 L 170.0,850.5 L 200.0,849.3 L 230.0,848.5 L 260.0,848.7 L 290.0,850.2 L 320.0,852.3 L 350.0,854.3 L 380.0,854.9 L 410.0,853.3 L 440.0,849.0 L 470.0,842.3 L 500.0,834.1 L 530.0,825.9 L 560.0,819.0 L 590.0,814.7 L 620.0,813.7 L 650.0,816.0 L 680.0,820.8 L 710.0,826.8 L 740.0,832.8 L 770.0,837.6 L 800.0,840.6 L 830.0,842.0 L 860.0,842.2 L 890.0,842.4 L 920.0,843.3 L 950.0,845.6 L 980.0,849.3 L 1010.0,853.7 L 1040.0,857.9 L 1070.0,860.6 L 1100.0,860.7 L 1130.0,857.7 L 1160.0,851.8 L 1190.0,843.7 L 1220.0,834.9 L 1250.0,826.9 L 1280.0,821.0 L 1310.0,818.0 L 1340.0,818.0 L 1370.0,820.4 L 1400.0,824.1 L 1430.0,828.0 L 1460.0,830.9 L 1490.0,832.6 L 1520.0,833.0" fill="none" stroke="#a89878" stroke-width="0.6" opacity="0.45"/>
+<text x="924.0" y="841.3" font-size="8" fill="#7a4a12" font-weight="600">350</text>
+<path d="M 80.0,544.6 L 110.0,547.9 L 140.0,548.9 L 170.0,548.3 L 200.0,547.1 L 230.0,546.3 L 260.0,546.6 L 290.0,548.0 L 320.0,550.2 L 350.0,552.1 L 380.0,552.8 L 410.0,551.1 L 440.0,546.8 L 470.0,540.2 L 500.0,532.0 L 530.0,523.7 L 560.0,516.8 L 590.0,512.6 L 620.0,511.6 L 650.0,513.9 L 680.0,518.6 L 710.0,524.7 L 740.0,530.6 L 770.0,535.4 L 800.0,538.5 L 830.0,539.8 L 860.0,540.1 L 890.0,540.2 L 920.0,541.1 L 950.0,543.4 L 980.0,547.1 L 1010.0,551.6 L 1040.0,555.8 L 1070.0,558.5 L 1100.0,558.6 L 1130.0,555.6 L 1160.0,549.6 L 1190.0,541.6 L 1220.0,532.8 L 1250.0,524.8 L 1280.0,518.9 L 1310.0,515.9 L 1340.0,515.9 L 1370.0,518.3 L 1400.0,522.0 L 1430.0,525.8 L 1460.0,528.8 L 1490.0,530.5 L 1520.0,530.9" fill="none" stroke="#a89878" stroke-width="0.6" opacity="0.45"/>
+<text x="924.0" y="539.1" font-size="8" fill="#7a4a12" font-weight="600">375</text>
+<path d="M 565.1,241.1 L 686.3,482.9 L 807.6,617.1 L 868.2,724.6 L 1065.3,885.7 L 1292.6,1020.0" fill="none" stroke="#256abf" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 762.1,778.3 L 807.6,684.3 L 868.2,617.1" fill="none" stroke="#3987e5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 519.6,402.3 L 625.7,482.9 L 762.1,590.3 L 868.2,617.1" fill="none" stroke="#3987e5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 80.0,670.9 L 686.3,670.9 L 1292.6,670.9 L 1747.4,670.9" fill="none" stroke="#eb6834" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 80.0,670.9 L 686.3,670.9 L 1292.6,670.9 L 1747.4,670.9" fill="none" stroke="#fff5e8" stroke-width="0.8" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 865.2,654.7 L 807.6,711.1 L 762.1,778.3" fill="none" stroke="#e8a317" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 865.2,654.7 L 1141.1,724.6 L 1444.2,724.6 L 1747.4,724.6" fill="none" stroke="#e8a317" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 865.2,654.7 L 853.1,590.3 L 853.1,489.6" fill="none" stroke="#898781" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 2"/>
+<path d="M 865.2,654.7 L 837.9,590.3 L 762.1,482.9 L 686.3,375.4 L 625.7,294.9" fill="none" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 865.2,654.7 L 777.3,590.3 L 701.5,590.3" fill="none" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 865.2,654.7 L 959.2,550.0 L 1019.8,415.7" fill="none" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 865.2,654.7 L 959.2,482.9 L 989.5,241.1" fill="none" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
+<rect x="855.8" y="644.9" width="20" height="20" fill="#2f4a3c" stroke="#fff" stroke-width="2"/>
+<text x="881.8" y="659.9" font-size="16" fill="#2f4a3c" font-weight="700">Котеновци</text>
+<text x="881.8" y="676.9" font-size="10" fill="#6b6559">Kotenovtsi</text>
+<circle cx="852.7" cy="490.1" r="20" fill="none" stroke="#a8321f" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.7"/>
+<circle cx="852.7" cy="490.1" r="8" fill="#a8321f" stroke="#fff" stroke-width="2"/>
+<text x="852.7" y="495.1" font-size="11" fill="#fff" font-weight="700" text-anchor="middle">T</text>
+<text x="852.7" y="464.1" font-size="11" fill="#a8321f" font-weight="700" text-anchor="middle">Тракийско светилище и крепост</text>
+<g><rect x="868.8" y="655.8" width="14" height="14" fill="#7a4a12" stroke="#fff" stroke-width="1.5"/><polygon points="868.8,655.8 882.8,655.8 875.8,649.8" fill="#7a4a12" stroke="#fff" stroke-width="1"/></g>
+<text x="875.8" y="684.8" font-size="9" fill="#5c3a18" text-anchor="middle" font-weight="600">Църква „Възнесение Христово“</text>
+<g><circle cx="625.7" cy="294.9" r="6" fill="#fff" stroke="#a8321f" stroke-width="2"/><text x="625.7" y="282.9" font-size="11" fill="#a8321f" font-weight="700" text-anchor="middle">▲ 425</text><text x="625.7" y="316.9" font-size="9" fill="#5c3a18" text-anchor="middle" font-weight="600">Церовски връх</text></g>
+<g><polygon points="1019.8,408.7 1013.8,419.7 1025.8,419.7" fill="#a8321f" stroke="#fff" stroke-width="1"/><text x="1019.8" y="433.7" font-size="8" fill="#5c3a18" text-anchor="middle">Връх Тодорика 340</text></g>
+<circle cx="701.5" cy="590.3" r="3" fill="#8a6d4b" stroke="#fff" stroke-width="1"/>
+<text x="709.5" y="594.3" font-size="9" fill="#5c3a18" font-style="italic">Здравица</text>
+<circle cx="762.1" cy="778.3" r="3" fill="#8a6d4b" stroke="#fff" stroke-width="1"/>
+<text x="770.1" y="782.3" font-size="9" fill="#5c3a18" font-style="italic">Здравченица</text>
+<circle cx="519.6" cy="402.3" r="3" fill="#8a6d4b" stroke="#fff" stroke-width="1"/>
+<text x="527.6" y="406.3" font-size="9" fill="#5c3a18" font-style="italic">Церовски дол</text>
+<circle cx="989.5" cy="241.1" r="3" fill="#8a6d4b" stroke="#fff" stroke-width="1"/>
+<text x="997.5" y="245.1" font-size="9" fill="#5c3a18" font-style="italic">Мъртвини</text>
+<circle cx="777.3" cy="711.1" r="4" fill="#3987e5" stroke="#fff" stroke-width="1.5"/>
+<text x="785.3" y="715.1" font-size="9" fill="#256abf" font-style="italic">Извор Златица</text>
+<g transform="translate(1480,130)"><circle cx="0" cy="0" r="30" fill="#fff" stroke="#2f4a3c" stroke-width="1.5"/><polygon points="0,-25 6,8 0,2 -6,8" fill="#2f4a3c"/><polygon points="0,25 6,-8 0,-2 -6,-8" fill="#2f4a3c" opacity="0.55"/><text x="0" y="-36" font-size="11" font-weight="700" text-anchor="middle" fill="#2f4a3c">N</text></g>
+<g transform="translate(80,980)">
+<rect x="0" y="0" width="80" height="6" fill="#2f4a3c"/>
+<rect x="80" y="0" width="80" height="6" fill="#fff" stroke="#2f4a3c" stroke-width="1"/>
+<rect x="160" y="0" width="80" height="6" fill="#2f4a3c"/>
+<text x="0" y="-4" font-size="10" fill="#2f4a3c" font-weight="600">0</text>
+<text x="80" y="-4" font-size="10" fill="#2f4a3c" font-weight="600" text-anchor="middle">1 km</text>
+<text x="160" y="-4" font-size="10" fill="#2f4a3c" font-weight="600" text-anchor="middle">2 km</text>
+<text x="240" y="-4" font-size="10" fill="#2f4a3c" font-weight="600" text-anchor="middle">3 km</text>
+</g>
+<g transform="translate(80,130)">
+<rect x="0" y="0" width="320" height="220" fill="#fcfcfb" stroke="#2f4a3c" stroke-width="1.5" opacity="0.95" rx="6"/>
+<text x="14" y="22" font-size="13" font-weight="700" fill="#2f4a3c">Легенда / Legend</text>
+<rect x="14" y="32" width="22" height="12" fill="#a8321f" fill-opacity="0.10" stroke="#a8321f" stroke-width="1.4" stroke-dasharray="3 2"/>
+<text x="46" y="38" font-size="10" fill="#2b2a26">Защитена зона / Protected area</text>
+<rect x="14" y="54" width="22" height="12" fill="#c8dfc0" stroke="#8fae86" stroke-width="0.8"/>
+<text x="46" y="60" font-size="10" fill="#2b2a26">Гора / Forest</text>
+<rect x="14" y="76" width="22" height="12" fill="#f0ecd9" stroke="#d8d2b4" stroke-width="0.8"/>
+<text x="46" y="82" font-size="10" fill="#2b2a26">Ливади / Meadows</text>
+<rect x="14" y="98" width="22" height="12" fill="#ddd9d2" stroke="#b6b1a8" stroke-width="0.8"/>
+<text x="46" y="104" font-size="10" fill="#2b2a26">Сгради / Buildings</text>
+<line x1="14" y1="126" x2="36" y2="126" stroke="#256abf" stroke-width="2.4"/>
+<text x="46" y="126" font-size="10" fill="#2b2a26">Река Златица / Zlatitsa River</text>
+<line x1="14" y1="148" x2="36" y2="148" stroke="#eb6834" stroke-width="3"/>
+<text x="46" y="148" font-size="10" fill="#2b2a26">Главни пътища / Major roads</text>
+<line x1="14" y1="170" x2="36" y2="170" stroke="#5c3a18" stroke-width="2" stroke-dasharray="3 2"/>
+<text x="46" y="170" font-size="10" fill="#2b2a26">Пътеки / Trails</text>
+</g>
+</svg>
