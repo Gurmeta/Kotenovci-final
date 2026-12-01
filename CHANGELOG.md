@@ -6,8 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 - Pages about the village, its landmarks, a gallery and contacts, in
   Bulgarian, English, Hebrew and Italian.
 - Scroll-driven zoom intro and an interactive map with several basemaps.
-- Tests, linting, CI and deployment to GitHub Pages.
+- Message helper that copies the text or opens an email to the municipality.
+- Tests, linting, CI, deployment to GitHub Pages and tagged releases.
+- Contribution guide, security policy and issue and pull request templates.
+
+[Unreleased]: https://github.com/Gurmeta/Kotenovci-final/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Gurmeta/Kotenovci-final/releases/tag/v1.0.0

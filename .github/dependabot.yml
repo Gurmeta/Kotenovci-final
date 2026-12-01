@@ -1,3 +1,6 @@
+# Minor and patch updates only. Major versions are upgraded by hand, after
+# reading their migration notes. Security updates are configured separately in
+# the repository settings.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -5,6 +8,12 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
     groups:
       # React and its types must move together
       react:
@@ -13,7 +22,18 @@ updates:
           - react-dom
           - "@types/react"
           - "@types/react-dom"
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    commit-message:
+      prefix: ci
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      actions:
+        patterns: ["*"]
