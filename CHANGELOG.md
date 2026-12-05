@@ -7,6 +7,7 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Changed
+- Repository renamed to Kotenovtsi; the site moved to https://gurmeta.github.io/Kotenovtsi/.
 - New background video and matching poster image, showing the current coat of arms.
 
 ## [1.0.0] - 2026-12-01
@@ -19,5 +20,5 @@ All notable changes to this project are documented here. The format follows
 - Tests, linting, CI, deployment to GitHub Pages and tagged releases.
 - Contribution guide, security policy and issue and pull request templates.
 
-[Unreleased]: https://github.com/Gurmeta/Kotenovci-final/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Gurmeta/Kotenovci-final/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/Gurmeta/Kotenovtsi/releases/tag/v1.0.0

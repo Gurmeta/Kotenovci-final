@@ -1,11 +1,11 @@
 # Kotenovtsi - a website for my village
 
-[![CI](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/ci.yml/badge.svg)](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/ci.yml)
-[![Deploy](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/deploy.yml/badge.svg)](https://github.com/Gurmeta/Kotenovci-final/actions/workflows/deploy.yml)
-[![Release](https://img.shields.io/github/v/release/Gurmeta/Kotenovci-final)](https://github.com/Gurmeta/Kotenovci-final/releases/latest)
+[![CI](https://github.com/Gurmeta/Kotenovtsi/actions/workflows/ci.yml/badge.svg)](https://github.com/Gurmeta/Kotenovtsi/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Gurmeta/Kotenovtsi/actions/workflows/deploy.yml/badge.svg)](https://github.com/Gurmeta/Kotenovtsi/actions/workflows/deploy.yml)
+[![Release](https://img.shields.io/github/v/release/Gurmeta/Kotenovtsi)](https://github.com/Gurmeta/Kotenovtsi/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-**[Open the live site](https://gurmeta.github.io/Kotenovci-final/)** ·
+**[Open the live site](https://gurmeta.github.io/Kotenovtsi/)** ·
 [Features](#features) ·
 [Getting started](#getting-started) ·
 [Repository structure](#repository-structure) ·
@@ -14,11 +14,11 @@
 
 | Page | Live | Source |
 | --- | --- | --- |
-| Home | [open](https://gurmeta.github.io/Kotenovci-final/) | [Home.jsx](src/pages/Home.jsx) |
-| About the village | [open](https://gurmeta.github.io/Kotenovci-final/za-seloto) | [AboutVillage.jsx](src/pages/AboutVillage.jsx) |
-| Landmarks | [open](https://gurmeta.github.io/Kotenovci-final/zabelezhitelnosti) | [Attractions.jsx](src/pages/Attractions.jsx) |
-| Gallery | [open](https://gurmeta.github.io/Kotenovci-final/galeriya) | [Gallery.jsx](src/pages/Gallery.jsx) |
-| Contacts and map | [open](https://gurmeta.github.io/Kotenovci-final/kontakti) | [Contacts.jsx](src/pages/Contacts.jsx) |
+| Home | [open](https://gurmeta.github.io/Kotenovtsi/) | [Home.jsx](src/pages/Home.jsx) |
+| About the village | [open](https://gurmeta.github.io/Kotenovtsi/za-seloto) | [AboutVillage.jsx](src/pages/AboutVillage.jsx) |
+| Landmarks | [open](https://gurmeta.github.io/Kotenovtsi/zabelezhitelnosti) | [Attractions.jsx](src/pages/Attractions.jsx) |
+| Gallery | [open](https://gurmeta.github.io/Kotenovtsi/galeriya) | [Gallery.jsx](src/pages/Gallery.jsx) |
+| Contacts and map | [open](https://gurmeta.github.io/Kotenovtsi/kontakti) | [Contacts.jsx](src/pages/Contacts.jsx) |
 
 Hi! I'm Georgi Stefanov, and this is a website about **Kotenovtsi** (Котеновци),
 a small village in Berkovitsa municipality, Montana Province, Bulgaria. It sits
@@ -75,8 +75,8 @@ You need [Node.js](https://nodejs.org/) 22.12 or newer (the `engines` field in
 `package.json` lists the supported versions).
 
 ```bash
-git clone https://github.com/Gurmeta/Kotenovci-final.git
-cd Kotenovci-final
+git clone https://github.com/Gurmeta/Kotenovtsi.git
+cd Kotenovtsi
 npm ci
 npm run dev
 ```
