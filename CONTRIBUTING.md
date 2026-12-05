@@ -1,7 +1,7 @@
 # Contributing
 
 Corrections, photos and memories of Kotenovtsi are welcome; an
-[issue](https://github.com/Gurmeta/Kotenovci-final/issues/new/choose) is enough.
+[issue](https://github.com/Gurmeta/Kotenovtsi/issues/new/choose) is enough.
 
 ## Workflow
 

@@ -5,10 +5,10 @@
   "description": "Website for the village of Kotenovtsi, Bulgaria",
   "license": "MIT",
   "author": "Georgi Stefanov",
-  "homepage": "https://gurmeta.github.io/Kotenovci-final/",
+  "homepage": "https://gurmeta.github.io/Kotenovtsi/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Gurmeta/Kotenovci-final.git"
+    "url": "git+https://github.com/Gurmeta/Kotenovtsi.git"
   },
   "type": "module",
   "engines": {
