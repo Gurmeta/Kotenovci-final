@@ -327,12 +327,17 @@ textarea {
     align-items: flex-start;
     padding: 96px 28px 32px;
     gap: 20px;
-    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    /* hidden also takes the closed menu away from keyboards and screen readers;
+       it switches off only after the menu has slid out */
+    visibility: hidden;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 0.3s;
     box-shadow: -4px 0 24px var(--shadow-lg);
   }
 
   .navbar__links.is-open {
     right: 0;
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .navbar__toggle.is-open span {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ChevronLeft, ChevronRight, Expand, Mountain, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -15,6 +15,10 @@ export default function Gallery() {
   const [filter, setFilter] = useState('all')
   const [activeIndex, setActiveIndex] = useState(null)
   const [failedImages, setFailedImages] = useState({})
+  const openerRef = useRef(null)
+  const panelRef = useRef(null)
+  const closeRef = useRef(null)
+  const isOpen = activeIndex !== null
 
   const items = photos.map((caption, i) => ({
     index: i,
@@ -30,6 +34,13 @@ export default function Gallery() {
 
   const activeItem = activeIndex !== null ? items[activeIndex] : null
 
+  // Focus moves into the dialog and goes back to its picture on close.
+  useEffect(() => {
+    if (!isOpen) return
+    closeRef.current?.focus()
+    return () => openerRef.current?.focus({ preventScroll: true })
+  }, [isOpen])
+
   useEffect(() => {
     if (activeIndex === null) return
 
@@ -38,6 +49,14 @@ export default function Gallery() {
 
     function onKeyDown(e) {
       if (e.key === 'Escape') setActiveIndex(null)
+      if (e.key === 'Tab') {
+        const buttons = [...(panelRef.current?.querySelectorAll('button') || [])]
+        if (!buttons.length) return
+        const step = e.shiftKey ? -1 : 1
+        const next = buttons.indexOf(document.activeElement) + step
+        e.preventDefault()
+        buttons[(next + buttons.length) % buttons.length].focus()
+      }
       if (e.key === 'ArrowRight') {
         setActiveIndex((prev) => (prev + 1) % items.length)
       }
@@ -98,7 +117,10 @@ export default function Gallery() {
                   type="button"
                   className="gallery-item__trigger"
                   aria-label={t('gallery.openPhoto', { title: item.caption })}
-                  onClick={() => setActiveIndex(item.index)}
+                  onClick={(e) => {
+                    openerRef.current = e.currentTarget
+                    setActiveIndex(item.index)
+                  }}
                 >
                   {showImage ? (
                     <img
@@ -147,6 +169,7 @@ export default function Gallery() {
             onClick={() => setActiveIndex(null)}
           >
             <motion.div
+              ref={panelRef}
               className="lightbox__panel"
               initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -155,6 +178,7 @@ export default function Gallery() {
               onClick={(e) => e.stopPropagation()}
             >
               <button
+                ref={closeRef}
                 type="button"
                 className="lightbox__close"
                 aria-label={t('gallery.lightboxClose')}

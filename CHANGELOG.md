@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 ## [Unreleased]
 
 ### Fixed
+- "View on map" keeps the popup of the chosen place open.
+- Keyboard focus moves into the gallery preview, stays there and returns on close; the closed mobile menu can no longer be focused.
 - On portrait screens the background video now pans across both flags, so the coat of arms is visible.
 - Direct links to subpages now load with status 200 and have their own title and canonical address.
 
