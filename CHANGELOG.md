@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- New background video and matching poster image, showing the current coat of arms.
+
 ## [1.0.0] - 2026-12-01
 
 ### Added
