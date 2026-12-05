@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { usePortraitFraming } from '../hooks/usePortraitFraming'
 
 const PLAYBACK_RATE = 0.6
 
 export default function BackgroundVideo() {
   const videoRef = useRef(null)
   const reduceMotion = useReducedMotion()
+
+  usePortraitFraming(videoRef, !reduceMotion)
 
   useEffect(() => {
     const video = videoRef.current
