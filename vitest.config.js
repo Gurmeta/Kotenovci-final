@@ -6,6 +6,6 @@ export default defineConfig({
   test: {
     environment: 'happy-dom',
     globals: false,
-    include: ['src/**/*.{test,spec}.{js,jsx}'],
+    include: ['{src,build}/**/*.{test,spec}.{js,jsx}'],
   },
 })

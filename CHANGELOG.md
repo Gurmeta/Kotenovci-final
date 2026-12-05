@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Direct links to subpages now load with status 200 and have their own title and canonical address.
+
 ## [1.1.0] - 2026-12-05
 
 ### Changed

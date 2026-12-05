@@ -9,19 +9,12 @@ import ErrorBoundary from './components/ErrorBoundary'
 import Home from './pages/Home'
 import { useVillageInfo } from './hooks/useVillageInfo'
 import { LANGUAGES } from './i18n'
+import { findRoute, pageTitle, pageUrl } from './routes'
 
 const AboutVillage = lazy(() => import('./pages/AboutVillage'))
 const Attractions = lazy(() => import('./pages/Attractions'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Contacts = lazy(() => import('./pages/Contacts'))
-
-const PAGE_KEYS = {
-  '/': { suffix: 'home.titleSuffix', nav: null },
-  '/za-seloto': { suffix: null, nav: 'nav.about' },
-  '/zabelezhitelnosti': { suffix: null, nav: 'nav.attractions' },
-  '/galeriya': { suffix: null, nav: 'nav.gallery' },
-  '/kontakti': { suffix: null, nav: 'nav.contacts' },
-}
 
 function AnimatedRoutes() {
   const location = useLocation()
@@ -34,10 +27,8 @@ function AnimatedRoutes() {
   }, [location.pathname])
 
   useEffect(() => {
-    const info = PAGE_KEYS[location.pathname] || PAGE_KEYS['/']
-    const title = info.nav
-      ? `${t(info.nav)} — ${village}`
-      : `${village} — ${t(info.suffix)}`
+    const route = findRoute(location.pathname)
+    const title = pageTitle(route, t, village)
     document.title = title
 
     const description = t('meta.description')
@@ -46,6 +37,8 @@ function AnimatedRoutes() {
     setMeta('meta[name="description"]', description)
     setMeta('meta[property="og:title"]', title)
     setMeta('meta[property="og:description"]', description)
+    setMeta('meta[property="og:url"]', pageUrl(route))
+    document.head.querySelector('link[rel="canonical"]')?.setAttribute('href', pageUrl(route))
     const language = LANGUAGES.find((l) => l.code === i18n.language) || LANGUAGES[0]
     setMeta('meta[property="og:locale"]', language.ogLocale)
   }, [location.pathname, village, t, i18n.language])
