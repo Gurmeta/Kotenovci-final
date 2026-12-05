@@ -649,6 +649,8 @@ function fitStudyArea() {
   map.fitBounds(BOUNDS, { paddingTopLeft: [24, 68], paddingBottomRight: [right, 34] });
 }
 
+var popupTimer;
+
 function focusRequestedTarget() {
   try {
     var params = new URLSearchParams(window.location.search);
@@ -660,7 +662,8 @@ function focusRequestedTarget() {
       } else if (target.getBounds) {
         map.fitBounds(target.getBounds(), { padding: [70, 70], maxZoom: 15 });
       }
-      setTimeout(function() { target.openPopup(); }, 250);
+      clearTimeout(popupTimer);
+      popupTimer = setTimeout(function() { target.openPopup(); }, 250);
       return true;
     }
   } catch (e) {}
@@ -679,6 +682,8 @@ fetch('./data.json')
   .then(function(remote) {
     if (remote && Array.isArray(remote.features) && remote.features.length) {
       buildLayers(remote);
+      // The layers are new, so the requested popup has to be opened again.
+      focusRequestedTarget();
     }
   })
   .catch(function() { /* embedded synced data stays active */ });
