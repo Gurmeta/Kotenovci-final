@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import routePages from './build/routePages.js'
 
 const rawBase = process.env.BASE_PATH
 const base = rawBase && rawBase.startsWith('/') ? rawBase : '/'
@@ -8,5 +9,5 @@ const base = rawBase && rawBase.startsWith('/') ? rawBase : '/'
 // falls back to '/' for local dev and other hosts.
 export default defineConfig({
   base,
-  plugins: [react()],
+  plugins: [react(), routePages()],
 })
