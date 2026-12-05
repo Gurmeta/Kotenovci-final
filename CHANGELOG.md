@@ -6,12 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Fixed
-- The language menu is no longer cut off in the mobile navigation in Hebrew, and is centred in the footer.
+## [1.1.0] - 2026-12-05
 
 ### Changed
 - Repository renamed to Kotenovtsi; the site moved to https://gurmeta.github.io/Kotenovtsi/.
 - New background video and matching poster image, showing the current coat of arms.
+
+### Fixed
+- The language menu is no longer cut off in the mobile navigation in Hebrew, and is centred in the footer.
 
 ## [1.0.0] - 2026-12-01
 
@@ -23,5 +25,6 @@ All notable changes to this project are documented here. The format follows
 - Tests, linting, CI, deployment to GitHub Pages and tagged releases.
 - Contribution guide, security policy and issue and pull request templates.
 
-[Unreleased]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Gurmeta/Kotenovtsi/releases/tag/v1.0.0
