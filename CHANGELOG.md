@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-05
+
 ### Fixed
 - "View on map" keeps the popup of the chosen place open.
 - Keyboard focus moves into the gallery preview, stays there and returns on close; the closed mobile menu can no longer be focused.
@@ -31,6 +33,7 @@ All notable changes to this project are documented here. The format follows
 - Tests, linting, CI, deployment to GitHub Pages and tagged releases.
 - Contribution guide, security policy and issue and pull request templates.
 
-[Unreleased]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/Gurmeta/Kotenovtsi/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Gurmeta/Kotenovtsi/releases/tag/v1.0.0
