@@ -6,6 +6,9 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- The language menu is no longer cut off in the mobile navigation in Hebrew, and is centred in the footer.
+
 ### Changed
 - Repository renamed to Kotenovtsi; the site moved to https://gurmeta.github.io/Kotenovtsi/.
 - New background video and matching poster image, showing the current coat of arms.

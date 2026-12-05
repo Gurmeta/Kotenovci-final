@@ -2290,6 +2290,19 @@ textarea {
   left: 0;
 }
 
+[dir='rtl'] .footer__lang .lang-switch__menu {
+  left: auto;
+  right: 50%;
+}
+
+/* The RTL drawer sits on the left, so its menu has to open towards the left. */
+@media (max-width: 820px) {
+  [dir='rtl'] .navbar__links .lang-switch__menu {
+    left: auto;
+    right: 0;
+  }
+}
+
 [dir='rtl'] .lang-switch__option,
 [dir='rtl'] .about-toc__btn,
 [dir='rtl'] .timeline-tab,
